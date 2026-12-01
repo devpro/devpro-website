@@ -20,21 +20,21 @@ permissions:
 jobs:
   markup-lint:
     name: Markup
-    uses: devpro/github-workflow-parts/.github/workflows/reusable-markup-lint.yml@398cf79719f90e41e3407bc9f060e297629d800d
+    uses: devpro/github-workflow-parts/.github/workflows/reusable-markup-lint.yml@3383097f9def1240f0da277934cd3b8af5e88a9b
 
   code-build:
     name: "Code > Build"
-    uses: devpro/github-workflow-parts/.github/workflows/reusable-pages-deployment.yml@398cf79719f90e41e3407bc9f060e297629d800d
+    uses: devpro/github-workflow-parts/.github/workflows/reusable-pages-deployment.yml@3383097f9def1240f0da277934cd3b8af5e88a9b
     with:
       deploy: false
       site-path: _site
-      workflow-parts-version: 398cf79719f90e41e3407bc9f060e297629d800d
+      workflow-parts-version: 3383097f9def1240f0da277934cd3b8af5e88a9b
 
   build-test:
     name: Build & Test
-    uses: devpro/github-workflow-parts/.github/workflows/reusable-node-quality.yml@398cf79719f90e41e3407bc9f060e297629d800d
+    uses: devpro/github-workflow-parts/.github/workflows/reusable-node-quality.yml@3383097f9def1240f0da277934cd3b8af5e88a9b
     with:
       # Against the site the build script puts in _site, which the end-to-end server serves.
       custom-tests: npm run test:e2e
       job-name: Build & Test
-      workflow-parts-version: 398cf79719f90e41e3407bc9f060e297629d800d
+      workflow-parts-version: 3383097f9def1240f0da277934cd3b8af5e88a9b
