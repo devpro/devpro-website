@@ -1,6 +1,6 @@
 import { expect, test } from '../fixtures.ts';
 
-test('the theme starts dark, switches to light and stays light on the next page', async ({ ui: { home, blog } }) => {
+test('theme defaults to dark, switches to light, and persists across navigation', async ({ ui: { home, blog } }) => {
   await home.goto();
   await expect(home.root).toHaveAttribute('data-theme', 'dark');
   await home.switchTheme();

@@ -1,7 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import { SitePage } from './SitePage.ts';
 
-/** The Pagefind search, whose index is built after the site. */
 export class SearchPage extends SitePage {
   readonly input: Locator;
   readonly results: Locator;

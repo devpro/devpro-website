@@ -1,8 +1,8 @@
 import { join } from 'node:path';
 import { expect, test } from '../fixtures.ts';
 
-// Pictures to look at, not assertions: run with `task test:screenshots`, files land in e2e/screenshots.
-test.skip(!process.env.SCREENSHOTS, 'SCREENSHOTS=1 takes them');
+// skips screenshots during normal runs, because they are for manual visual checks via task test:screenshots
+test.skip(!process.env.SCREENSHOTS, 'set SCREENSHOTS=1 to capture screenshots');
 
 const dir = join(import.meta.dirname, '../screenshots');
 const pages = [
@@ -21,7 +21,7 @@ const pages = [
 
 for (const [name, width, height] of [['desktop', 1920, 1080], ['laptop', 1440, 900], ['mobile', 390, 844]] as const) {
   for (const theme of ['dark', 'light'] as const) {
-    test(`every page at ${name} width in ${theme} theme`, async ({ page, ui: { site } }) => {
+    test(`captures every page at ${name} width in ${theme} theme`, async ({ page, ui: { site } }) => {
       await page.addInitScript((value) => localStorage.setItem('theme', value), theme);
       await page.setViewportSize({ width, height });
       for (const [page_, path] of pages) {

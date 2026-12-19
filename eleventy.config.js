@@ -20,14 +20,11 @@ export default function configureEleventy(eleventyConfig) {
   let markdownParser = markdownIt(markdownOptions);
   // eleventyConfig.setLibrary('md', markdownParser);
 
-  // keeps draft content out of the built site
   eleventyConfig.ignores.add('src/_drafts/**');
 
-  // adds yaml support in global data
-  // YAML 1.1 schema keeps js-yaml v4 behavior, e.g. dates parsed as Date objects
+  // uses YAML 1.1 so unquoted dates in data files parse as Date objects for Luxon
   eleventyConfig.addDataExtension('yaml, yml', contents => yamlLoad(contents, { schema: YAML11_SCHEMA }));
 
-  // copies assets to built site
   eleventyConfig
     .addPassthroughCopy({
       'node_modules/@picocss/pico/css/pico.min.css': 'css/pico.min.css',
@@ -37,7 +34,6 @@ export default function configureEleventy(eleventyConfig) {
       'src/assets/scripts': 'scripts'
     });
 
-  // adds filters and collections
   eleventyConfig.amendLibrary("md", (mdLib) => mdLib.use(footnote_plugin));
   eleventyConfig.addPlugin(syntaxHighlightPlugin);
   eleventyConfig.addPlugin(arrayPlugin);
@@ -48,12 +44,11 @@ export default function configureEleventy(eleventyConfig) {
   eleventyConfig.addPlugin(sitemapPlugin);
   eleventyConfig.addPlugin(stringPlugin);
 
-  // forces full page reload on hot reload (needed for code copy button JS that is updating the DOM)
+  // disables DOM diffing on hot reload, so the copy button script attaches to fresh code blocks
   eleventyConfig.setServerOptions({
     domDiff: false
   });
 
-  // builds the search data after site build
   eleventyConfig.on('eleventy.after', async () => {
     const { index, errors } = await pagefind.createIndex();
     // stops the build on an error, because Pagefind returns its errors instead of throwing them

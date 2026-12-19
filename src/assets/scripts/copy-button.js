@@ -1,5 +1,4 @@
 document.querySelectorAll('pre').forEach((pre) => {
-  // defines the clipboard SVG
   const clipboardSvg = `
     <svg class="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -7,13 +6,11 @@ document.querySelectorAll('pre').forEach((pre) => {
     </svg>
   `;
 
-  // creates button with copy icon
   const button = document.createElement('button');
   button.className = 'copy-button';
   button.setAttribute('aria-label', 'Copy code to clipboard');
   button.innerHTML = clipboardSvg;
 
-  // sets copy action on click
   button.onclick = () => {
     navigator.clipboard.writeText(pre.querySelector('code').textContent)
       .then(() => {
@@ -36,7 +33,6 @@ document.querySelectorAll('pre').forEach((pre) => {
       });
   };
 
-  // adds button to code block
   pre.style.position = 'relative';
   pre.appendChild(button);
 });

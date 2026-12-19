@@ -1,6 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
 
-/** What every page has: the header with its menu and icons, the breadcrumb, the title and the footer. */
 export class SitePage {
   readonly page: Page;
   readonly root: Locator;
@@ -13,7 +12,7 @@ export class SitePage {
   constructor(page: Page) {
     this.page = page;
     this.root = page.locator('html');
-    // The header repeats its links in a hamburger menu for narrow screens, hidden on wide ones.
+    // scopes to the desktop list, because the header duplicates these links in a hidden mobile menu
     this.menu = page.locator('header .main-menu');
     this.breadcrumb = page.getByRole('navigation', { name: 'breadcrumb' });
     this.title = page.getByRole('heading', { level: 1 });

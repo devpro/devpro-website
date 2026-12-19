@@ -18,7 +18,7 @@ tasks:
       - npm run clean
 
   build:
-    desc: Build the site for production into _site, with its search index
+    desc: Build the production site and search index into _site
     cmds:
       - npm run build
 
@@ -28,18 +28,18 @@ tasks:
       - npm start
 
   test:unit:
-    desc: Run the unit tests of the Eleventy plugins
+    desc: Run unit tests for the Eleventy plugins
     cmds:
       - npm test
 
   test:e2e:
-    desc: Run the Playwright suite against the built site, one spec with -- tests/<spec>
+    desc: Run Playwright end-to-end tests against _site (pass -- tests/<spec> for one spec)
     deps: [build]
     cmds:
       - npm run test:e2e -- {{.CLI_ARGS}}
 
   test:screenshots:
-    desc: Take screenshots of every page at three widths in both themes into e2e/screenshots, to look at the UI
+    desc: Capture screenshots of every page across three widths and both themes into e2e/screenshots
     deps: [build]
     env:
       SCREENSHOTS: '1'

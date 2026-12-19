@@ -7,7 +7,7 @@ import { fakeEleventyConfig } from './eleventy-config.js';
 const config = fakeEleventyConfig();
 contentPlugin(config, markdownIt({ html: true, breaks: true, linkify: true }));
 
-test('the excerpt of a post ends at the separator', () => {
+test('configures post excerpts with the more separator', () => {
   assert.deepEqual(config.frontMatter, { excerpt: true, excerpt_separator: '<!-- more -->' });
 });
 
@@ -15,25 +15,25 @@ test('toHtml renders inline Markdown', () => {
   assert.equal(config.filters.toHtml('a **bold** word'), 'a <strong>bold</strong> word');
 });
 
-test('stripLinks keeps the text and the other tags', () => {
+test('stripLinks removes anchor tags and keeps inner markup', () => {
   const html = config.filters.toHtml('See [the *guide*](https://devpro.fr) about ASP.NET');
   assert.match(html, /<a /);
   assert.equal(config.filters.stripLinks(html), 'See the <em>guide</em> about ASP.NET');
   assert.equal(config.filters.stripLinks('<abbr>AKS</abbr>'), '<abbr>AKS</abbr>');
 });
 
-test('filterByYear keeps the posts of the year', () => {
+test('filterByYear keeps only posts from the target year', () => {
   const old = { date: new Date('2017-05-01T12:00:00Z') };
   const recent = { date: new Date('2026-03-02T12:00:00Z') };
   assert.deepEqual(config.filters.filterByYear([old, recent], 2017), [old]);
 });
 
-test('tagList holds each tag once, sorted, without the tag of the collection', () => {
+test('tagList returns unique sorted tags without the posts tag', () => {
   const items = [{ data: { tags: ['posts', 'linux', 'azure'] } }, { data: { tags: ['posts', 'azure'] } }, { data: {} }];
   assert.deepEqual(config.collections.tagList({ getAll: () => items }), ['azure', 'linux']);
 });
 
-test('guidesByCategory groups the guides, with a group for those without a category', () => {
+test('guidesByCategory groups guides by category and puts missing ones under Uncategorized', () => {
   const containers = { data: { category: 'Containers' } };
   const images = { data: { category: 'Containers' } };
   const other = { data: {} };

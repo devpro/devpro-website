@@ -1,6 +1,6 @@
 import { expect, test } from '../fixtures.ts';
 
-test('the search finds a post by a word of its content', async ({ page, ui: { home, search } }) => {
+test('search finds a post by content keyword', async ({ page, ui: { home, search } }) => {
   await home.goto();
   await home.openSearch();
   await search.search('MinIO');
@@ -9,7 +9,7 @@ test('the search finds a post by a word of its content', async ({ page, ui: { ho
   await expect(page).toHaveURL(/minio-container-images-gone/);
 });
 
-test('a word no page holds finds nothing', async ({ ui: { search } }) => {
+test('search returns no results for an unknown term', async ({ ui: { search } }) => {
   await search.goto();
   await search.search('zzqxjv');
   await expect(search.page.getByText(/No results/)).toBeVisible();

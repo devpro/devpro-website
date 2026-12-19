@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import sitemapPlugin from '../../src/_plugins/sitemap-plugin.js';
 import { fakeEleventyConfig } from './eleventy-config.js';
 
-test('the sitemap leaves out the pages without an address and those that ask for it', async () => {
+test('sitemap excludes pages without a URL or marked excludeFromSitemap', async () => {
   const config = fakeEleventyConfig();
   await sitemapPlugin(config);
   const page = { url: '/about/', data: {} };

@@ -64,12 +64,12 @@ article {
   padding: 1rem 0 1.5rem 0;
 }
 
-/* Frame (video youtube, web slides, PDF, slides) */
+/* Frame (YouTube video, web slides, PDF) */
 
 .frame-container {
   position: relative;
   max-width: 80%;
-  /* 80% of 56.25% (16:9) = 45% to maintain aspect ratio */
+  /* keeps a 16:9 aspect ratio at 80% max-width (80% of 56.25%) */
   padding-bottom: 45%;
   height: 0;
   overflow: hidden;
@@ -110,7 +110,7 @@ article {
   background-color: #444;
 }
 
-/* Breadcrumd */
+/* Breadcrumb */
 
 nav[aria-label="breadcrumb"] ol {
   list-style: none;
