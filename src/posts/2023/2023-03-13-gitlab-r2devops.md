@@ -30,4 +30,4 @@ I did a video (in French) to present it from scratch:
 
 Have a try, it's free to start with!
 
-*BTW: the team behind it is really cool and with a great mindset*
+BTW: the team behind it is really cool and with a great mindset

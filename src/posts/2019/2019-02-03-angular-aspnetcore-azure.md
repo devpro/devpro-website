@@ -183,7 +183,7 @@ You can see an example of a project in SonarCloud: [https://sonarcloud.io/dashbo
 
 CI pipeline is used to continuously check the quality of the code source, it needs to run in Debug mode and be as quick as possible.
 On the other hand, we need a pipeline to generate an optimized version of the website, only when needed.
-This is where the packaging pipeline finds its use! (working example [here](https://dev.azure.com/devprofr/demo/_build?definitionId=10&_a=summary)) You can configure the triggers to match your delivery process.
+This is where the packaging pipeline finds its use! (see the [working example of the packaging pipeline](https://dev.azure.com/devprofr/demo/_build?definitionId=10&_a=summary)) You can configure the triggers to match your delivery process.
 
 ![Packaging pipeline in Azure DevOps](../images/angular-aspnetcore-pkg-pipeline.png)
 
@@ -202,7 +202,7 @@ Creating a new Azure resource is easy to do manually with the portal, but you ca
 ### 4.2 Create a Release Pipeline (CD)
 
 In "Azure DevOps", go to "Pipelines" > "Releases" and create a new pipeline.
-The "Azure App Service deployment" is easy to configure and will get you started quickly. (working example [here](https://dev.azure.com/devprofr/demo/_release?definitionId=1))
+The "Azure App Service deployment" is easy to configure and will get you started quickly. (see the [working example of the release pipeline](https://dev.azure.com/devprofr/demo/_release?definitionId=1))
 
 ![Release pipeline in Azure DevOps](../images/angular-aspnetcore-cd-pipeline.png)
 

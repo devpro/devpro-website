@@ -41,7 +41,7 @@ Source code is available on GitHub: [lanalua/azure-pipeline-variables-updater](h
 
 It works with hard coded values but not if the new variable value to be set is inside a pipeline variable unfortunately.
 
-*Failed*
+Failed.
 
 ## Solution 2: DIY with PowerShell
 
