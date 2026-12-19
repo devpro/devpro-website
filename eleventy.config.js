@@ -1,8 +1,8 @@
-import { execSync } from 'child_process';
 import { load as yamlLoad, YAML11_SCHEMA } from 'js-yaml';
 import markdownIt from 'markdown-it';
 import syntaxHighlightPlugin from '@11ty/eleventy-plugin-syntaxhighlight';
 import footnote_plugin from 'markdown-it-footnote';
+import * as pagefind from 'pagefind';
 import arrayPlugin from './src/_plugins/array-plugin.js';
 import contentPlugin from './src/_plugins/content-plugin.js';
 import datePlugin from './src/_plugins/date-plugin.js';
@@ -10,7 +10,7 @@ import feedPlugin from './src/_plugins/feed-plugin.js';
 import imagePlugin from './src/_plugins/image-plugin.js';
 import stringPlugin from './src/_plugins/string-plugin.js';
 
-export default function (eleventyConfig) {
+export default function configureEleventy(eleventyConfig) {
   const markdownOptions = {
     html: true,
     breaks: true,
@@ -52,8 +52,19 @@ export default function (eleventyConfig) {
   });
 
   // builds the search data after site build
-  eleventyConfig.on('eleventy.after', () => {
-    execSync('npx -y pagefind --site _site', { encoding: 'utf-8' });
+  eleventyConfig.on('eleventy.after', async () => {
+    const { index, errors } = await pagefind.createIndex();
+    // stops the build on an error, because Pagefind returns its errors instead of throwing them
+    const check = (messages) => {
+      if (messages.length > 0) throw new Error(`Pagefind: ${messages.join(', ')}`);
+    };
+    try {
+      check(errors);
+      check((await index.addDirectory({ path: '_site' })).errors);
+      check((await index.writeFiles({ outputPath: '_site/pagefind' })).errors);
+    } finally {
+      await pagefind.close();
+    }
   });
 
   return {

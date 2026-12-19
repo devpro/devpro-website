@@ -23,7 +23,6 @@ Add a "Start here" section on the home page pointing to the paths               
 Task                                                                | Notes
 --------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------
 Remove the dead `markdownParser` setup in `eleventy.config.js`      | `setLibrary` is commented out, only `contentPlugin` receives the parser
-Run pagefind from the local dependency instead of `npx -y pagefind` | `npx -y` may download a different version than the one pinned in `package.json`
 Align the `license` field in `package.json` with the LICENSE file   | package.json says ISC while the LICENSE file is CC BY-NC-ND 4.0
 Fill in the `author` and `keywords` fields in `package.json`        | Currently empty
 Add a link checker to CI                                            | External news links rot quickly

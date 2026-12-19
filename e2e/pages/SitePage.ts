@@ -3,6 +3,7 @@ import type { Locator, Page } from '@playwright/test';
 /** What every page has: the header with its menu and icons, the breadcrumb, the title and the footer. */
 export class SitePage {
   readonly page: Page;
+  readonly root: Locator;
   readonly menu: Locator;
   readonly breadcrumb: Locator;
   readonly title: Locator;
@@ -11,6 +12,7 @@ export class SitePage {
 
   constructor(page: Page) {
     this.page = page;
+    this.root = page.locator('html');
     // The header repeats its links in a hamburger menu for narrow screens, hidden on wide ones.
     this.menu = page.locator('header .main-menu');
     this.breadcrumb = page.getByRole('navigation', { name: 'breadcrumb' });
@@ -37,10 +39,6 @@ export class SitePage {
 
   async openSearch(): Promise<void> {
     await this.page.getByRole('link', { name: 'Search' }).click();
-  }
-
-  async theme(): Promise<string | null> {
-    return this.page.locator('html').getAttribute('data-theme');
   }
 
   async switchTheme(): Promise<void> {

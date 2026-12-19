@@ -1,7 +1,7 @@
 import { feedPlugin } from '@11ty/eleventy-plugin-rss';
 import websiteData from "./../_data/website.js";
 
-export default function (eleventyConfig) {
+export default function websiteFeedPlugin(eleventyConfig) {
   // creates RSS feed (see https://www.11ty.dev/docs/plugins/rss/)
   eleventyConfig.addPlugin(feedPlugin, {
     type: "atom",

@@ -1,8 +1,7 @@
 import path from 'node:path';
-import Image from '@11ty/eleventy-img';
-import { eleventyImageTransformPlugin } from '@11ty/eleventy-img';
+import Image, { eleventyImageTransformPlugin } from '@11ty/eleventy-img';
 
-export default async function (eleventyConfig) {
+export default async function imagePlugin(eleventyConfig) {
   eleventyConfig.addPlugin(eleventyImageTransformPlugin);
   eleventyConfig.addFilter('getTransformedUrl', async (src, page) => {
     if (!src) {

@@ -27,6 +27,15 @@ test('a code block of a post has its copy button', async ({ ui: { site } }) => {
   await expect(site.page.getByRole('button', { name: /copy/i }).first()).toBeVisible();
 });
 
+test('the copy button says that the copy failed', async ({ page, ui: { site } }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('refused')) } });
+  });
+  await site.goto('/easily-configure-http-redirects-in-eleventy-for-static-sites/');
+  await page.getByRole('button', { name: 'Copy code to clipboard' }).first().click();
+  await expect(page.getByRole('button', { name: 'Copy failed' })).toBeVisible();
+});
+
 test('the images of a post are resized and load', async ({ ui: { site } }) => {
   await site.goto('/minio-container-images-gone-best-alternatives-2025/');
   const image = site.page.getByRole('img', { name: 'Docker Hub Search for MinIO' });

@@ -1,4 +1,4 @@
-export default function (eleventyConfig) {
+export default function stringPlugin(eleventyConfig) {
   eleventyConfig.addFilter("capitalize", (str) => {
     if (!str) return str;
     return str
@@ -9,7 +9,7 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addFilter("replaceHyphens", (str) => {
     if (!str) return str;
-    return str.replace(/-/g, " ");
+    return str.replaceAll("-", " ");
   });
 
   eleventyConfig.addFilter("trim", function (value) {
