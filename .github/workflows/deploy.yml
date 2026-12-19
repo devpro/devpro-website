@@ -18,12 +18,12 @@ jobs:
       id-token: write
     uses: devpro/github-workflow-parts/.github/workflows/reusable-pages-deployment.yml@cab5721c896a7929bb84381a391df161e70facc9
     with:
-      # The IndexNow file proves the site owns the key the index job submits the pages with.
+      # proves the site owns the key the index job submits the pages with
       build-command: |
         npm ci
         npm run build
         echo "$INDEXNOW_KEY" > "_site/${INDEXNOW_KEY}.txt"
-      # The date of each page is read from the history.
+      # reads the date of each page from the history
       fetch-depth: 0
       job-name: Build website
       site-path: _site

@@ -14,7 +14,6 @@ export default defineConfig({
   },
   projects: [{ name: 'chromium', use: { browserName: 'chromium' } }],
   webServer: {
-    // The site is served from _site, so `task build` comes first.
     command: 'node server.ts',
     cwd: import.meta.dirname,
     url: `http://127.0.0.1:${port}/`,
