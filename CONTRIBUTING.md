@@ -143,5 +143,5 @@ The address of a post comes from its title, so a title change needs the same cha
 `istarci add` and `istarci install-hook` set it up for this repository.
 The run analyses the code in the local SonarQube of IstarCI, and fails when the quality gate fails.
 `istarci sonarqube report` says why, and an accepted finding goes in `sonar-project.properties` with its reason.
-GitHub runs the same tests without this analysis.
+GitHub sends the same analysis to SonarCloud, with the `SONAR_ORG` and `SONAR_PROJECT_KEY` variables and the `SONAR_TOKEN` secret.
 `task ci:wait` waits for the run of the last commit and prints the log of each job that failed.

@@ -5,7 +5,7 @@ runner:
   images:
     # Chromium loads system libraries that only this image carries.
     "build-test*": ghcr.io/devpro/ubuntu-node-playwright:latest
-  # fails the run with the quality gate of the local SonarQube, the only Sonar server of this repository
+  # fails the run with the quality gate of the local SonarQube, with the profile of the other repositories
   sonarqube:
     gate: true
     profile: Sonar way comprehensive
@@ -21,3 +21,7 @@ workflow:
   # leaves the deployment to GitHub, because it sends the pages to IndexNow with the real key
   exclude:
     - deploy.yml
+
+vars:
+  SONAR_ORG: local
+  SONAR_PROJECT_KEY: devpro-website
