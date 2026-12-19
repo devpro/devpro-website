@@ -8,6 +8,7 @@ import contentPlugin from './src/_plugins/content-plugin.js';
 import datePlugin from './src/_plugins/date-plugin.js';
 import feedPlugin from './src/_plugins/feed-plugin.js';
 import imagePlugin from './src/_plugins/image-plugin.js';
+import sitemapPlugin from './src/_plugins/sitemap-plugin.js';
 import stringPlugin from './src/_plugins/string-plugin.js';
 
 export default function configureEleventy(eleventyConfig) {
@@ -44,6 +45,7 @@ export default function configureEleventy(eleventyConfig) {
   eleventyConfig.addPlugin(datePlugin);
   eleventyConfig.addPlugin(feedPlugin);
   eleventyConfig.addPlugin(imagePlugin);
+  eleventyConfig.addPlugin(sitemapPlugin);
   eleventyConfig.addPlugin(stringPlugin);
 
   // forces full page reload on hot reload (needed for code copy button JS that is updating the DOM)

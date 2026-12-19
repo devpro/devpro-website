@@ -49,6 +49,17 @@ test('the old blog redirects to pages that exist', async ({ request }) => {
   }
 });
 
+test('the sitemap lists the pages, and only pages that exist', async ({ request }) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  const paths = [...sitemap.matchAll(/<loc>https:\/\/devpro\.fr([^<]*)<\/loc>/g)].map((match) => match[1]);
+  expect(paths).toEqual(expect.arrayContaining(['/', '/about/', '/new-devpro-website-is-live/']));
+  expect(paths).not.toContain('/choosing-a-minio-container-image/');
+  expect(sitemap.match(/<lastmod>\d{4}-\d{2}-\d{2}T[^<]+<\/lastmod>/g)).toHaveLength(paths.length);
+  for (const path of paths) {
+    expect((await request.get(path, { maxRedirects: 0 })).status(), path).toBe(200);
+  }
+});
+
 test('the feed, the sitemap and robots.txt are served', async ({ request }) => {
   for (const path of ['/feed.xml', '/sitemap.xml', '/robots.txt']) {
     expect((await request.get(path)).ok(), path).toBe(true);
