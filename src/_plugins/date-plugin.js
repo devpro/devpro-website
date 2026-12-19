@@ -1,6 +1,6 @@
 import { DateTime } from "luxon";
 
-export default function (eleventyConfig) {
+export default function datePlugin(eleventyConfig) {
   eleventyConfig.addFilter("readableDate", (dateObj, format, zone) => {
     return DateTime.fromJSDate(dateObj, { zone: zone || "utc" }).toFormat(format || "LLLL dd, yyyy");
   });

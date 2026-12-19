@@ -4,7 +4,6 @@ time {
   color: #6F7887;
 }
 
-a:has(> article) article time,
 a:has(> article) article time {
   color: #6F7887;
 }
@@ -248,6 +247,14 @@ nav[aria-label="breadcrumb"] svg {
   background-color: hsl(200 20% 30%);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .year-buttons a[role="button"],
+  .year-buttons a[role="button"]:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
 /* Projects */
 
 .project-card {
@@ -358,10 +365,6 @@ nav[aria-label="breadcrumb"] svg {
 [data-theme="dark"] .project-card .tech-icon {
   background-color: #333;
   border-color: #555;
-}
-
-[data-theme="dark"] .project-card a[role="button"] svg {
-  fill: #ecf0f1;
 }
 
 .projects .grid {
@@ -539,7 +542,7 @@ nav .menu {
 .language-tag {
   margin-left: 10px;
   padding: 2px 6px;
-  background: #007bff;
+  background: #0069d9;
   color: white;
   border-radius: 4px;
   font-size: 0.8em;
@@ -636,6 +639,14 @@ nav .menu {
 .expert-cta .cta-btn:hover {
   background: var(--pico-primary-hover-background);
   transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .expert-cta .cta-btn,
+  .expert-cta .cta-btn:hover {
+    transition: none;
+    transform: none;
+  }
 }
 
 .expert-cta .free-call-badge {

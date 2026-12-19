@@ -3,7 +3,7 @@
     <time datetime="{{ post.date | htmlDateString }}">{{ post.date | readableDate }}</time>
     <h3>{{ post.data.title }}</h3>
     {%- if post.data.page.excerpt -%}
-    <small>{{ post.data.page.excerpt | toHtml | safe}}</small>
+    <small>{{ post.data.page.excerpt | toHtml | stripLinks | safe}}</small>
     {%- endif -%}
   </article>
 </a>

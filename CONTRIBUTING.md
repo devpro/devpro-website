@@ -62,22 +62,62 @@ The website is using:
 │   │   ├── <template>.njk
 │   │   └── templates.json
 │   └── index.md                  → home page
-└── eleventy.config.js            → main file for Eleventy
+├── e2e/
+│   ├── pages/                    → page objects
+│   ├── tests/                    → Playwright specs
+│   └── playwright.config.ts
+├── eleventy.config.js            → main file for Eleventy
+└── Taskfile.yml                  → commands
 ```
 
 ## Local run
 
-Install JavaScript dependencies:
+[Task](https://taskfile.dev) runs the commands, `task` listing them.
+
+Install the npm packages and the Playwright browser:
 
 ```bash
-npm install
+task install
 ```
 
-Run locally the website:
+Run the website with hot reload:
 
 ```bash
-npm start
+task start
 ```
+
+## Unit tests
+
+The [test runner of Node.js](https://nodejs.org/api/test.html) checks the filters and the collections of `src/_plugins`.
+
+```bash
+task test:unit
+```
+
+## End-to-end tests
+
+[Playwright](https://playwright.dev) checks the built site, served from `_site` as GitHub Pages does.
+A page object of `e2e/pages` holds the locators of a page, and the specs of `e2e/tests` only use them.
+The `build-test` job of the CI runs them, IstarCI giving it the Playwright image of `.istarci.yml`.
+
+```bash
+task test:e2e
+task test:e2e -- tests/search.spec.ts
+```
+
+Screenshots of every page, at three widths in both themes, land in `e2e/screenshots`:
+
+```bash
+task test:screenshots
+```
+
+## Old blog
+
+Some posts up to 2023 come from `blog-bertrand-thomas.devpro.fr`, a WordPress site on OVH.
+`legacy/blog-bertrand-thomas/.htaccess` redirects each old address to its new page.
+It goes in the root folder of that site on OVH, in place of the WordPress file, and the domain must stay attached to the hosting.
+
+The address of a post comes from its title, so a title change needs the same change in this file.
 
 ## Tips
 
@@ -96,3 +136,12 @@ npm start
 ```
 
 - Eleventy ignore files in folders starting with an underscore while building site files
+
+## Run the pipeline locally
+
+[IstarCI](https://github.com/devpro/istarci) runs the GitHub Actions pipeline in Docker before the push.
+`istarci add` and `istarci install-hook` set it up for this repository.
+The run analyses the code in the local SonarQube of IstarCI, and fails when the quality gate fails.
+`istarci sonarqube report` says why, and an accepted finding goes in `sonar-project.properties` with its reason.
+GitHub runs the same tests without this analysis.
+`task ci:wait` waits for the run of the last commit and prints the log of each job that failed.

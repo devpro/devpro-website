@@ -25,6 +25,14 @@ document.querySelectorAll('pre').forEach((pre) => {
         setTimeout(() => {
           button.innerHTML = clipboardSvg;
         }, 2000);
+      })
+      .catch(() => {
+        button.setAttribute('aria-label', 'Copy failed');
+        button.title = 'Copy failed';
+        setTimeout(() => {
+          button.setAttribute('aria-label', 'Copy code to clipboard');
+          button.removeAttribute('title');
+        }, 2000);
       });
   };
 

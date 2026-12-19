@@ -1,4 +1,4 @@
-export default function (eleventyConfig, markdownParser) {
+export default function contentPlugin(eleventyConfig, markdownParser) {
   eleventyConfig.setFrontMatterParsingOptions({
     excerpt: true,
     excerpt_separator: '<!-- more -->'
@@ -6,6 +6,11 @@ export default function (eleventyConfig, markdownParser) {
 
   eleventyConfig.addFilter('toHtml', (content) => {
     return markdownParser.renderInline(content);
+  });
+
+  // keeps the text of the links only, because a card is a link and HTML forbids a link in a link
+  eleventyConfig.addFilter('stripLinks', (html) => {
+    return html.replace(/<\/?a\b[^>]*>/g, '');
   });
 
   eleventyConfig.addFilter("filterByYear", (posts, year) => {
@@ -21,7 +26,8 @@ export default function (eleventyConfig, markdownParser) {
       const tags = item.data.tags || [];
       tags.filter(tag => !['posts'].includes(tag)).forEach(tag => tagsSet.add(tag));
     });
-    return [...tagsSet].sort();
+    // fixes the language, so that the order does not follow the settings of the machine
+    return [...tagsSet].sort((a, b) => a.localeCompare(b, 'en'));
   });
 
   eleventyConfig.addCollection("guidesByCategory", function (collectionApi) {

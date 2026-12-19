@@ -14,27 +14,31 @@ concurrency:
   group: "${{ github.ref }}-ci"
   cancel-in-progress: true
 
-env:
-  node_version: "24"
-
 permissions:
   contents: read
 
 jobs:
-  content-validate:
+  markup-lint:
     name: Markup
-    uses: devpro/github-workflow-parts/.github/workflows/reusable-markup-lint.yml@f9d8c00db1ed723e39cfff6c4c7addc77a23c54d
+    uses: devpro/github-workflow-parts/.github/workflows/reusable-markup-lint.yml@cab5721c896a7929bb84381a391df161e70facc9
 
-  check-code:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checks-out the repository
-        uses: actions/checkout@v7
-      - uses: actions/setup-node@v6
-        with:
-          node-version: ${{ env.node_version }}
-          cache: npm
-      - name: Install JavaScript dependencies
-        run: npm install
-      - name: Build website
-        run: npm run build
+  code-build:
+    name: "Code > Build"
+    uses: devpro/github-workflow-parts/.github/workflows/reusable-pages-deployment.yml@cab5721c896a7929bb84381a391df161e70facc9
+    with:
+      deploy: false
+      site-path: _site
+
+  build-test:
+    name: Build & Test
+    uses: devpro/github-workflow-parts/.github/workflows/reusable-node-quality.yml@cab5721c896a7929bb84381a391df161e70facc9
+    with:
+      # Against the site the build script puts in _site, which the end-to-end server serves.
+      custom-tests: npm run test:e2e
+      job-name: Build & Test
+      # analyzes only where a Sonar server is given, which is the local SonarQube of IstarCI
+      sonar-enabled: ${{ vars.SONAR_HOST_URL != '' }}
+      sonar-host-url: ${{ vars.SONAR_HOST_URL }}
+      test-script: test:coverage
+    secrets:
+      sonar-token: ${{ secrets.SONAR_TOKEN }}

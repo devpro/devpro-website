@@ -8,7 +8,10 @@
     "clean": "rm -rf ./_site",
     "build": "ELEVENTY_ENV=production npx @11ty/eleventy",
     "build:local": "npx @11ty/eleventy",
-    "start": "npx @11ty/eleventy --serve"
+    "start": "npx @11ty/eleventy --serve",
+    "test": "node --test \"test/**/*.test.js\"",
+    "test:coverage": "mkdir -p coverage && node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"test/**/*.test.js\"",
+    "test:e2e": "playwright test -c e2e"
   },
   "repository": {
     "type": "git",
@@ -26,14 +29,16 @@
     "prismjs": "^1.30.0"
   },
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.6",
-    "@11ty/eleventy-img": "^6.0.4",
-    "@11ty/eleventy-plugin-rss": "^3.0.0",
+    "@11ty/eleventy": "^3.1.8",
+    "@11ty/eleventy-img": "^7.1.1",
+    "@11ty/eleventy-plugin-rss": "^3.1.0",
     "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
-    "js-yaml": "^5.2.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "js-yaml": "^5.6.1",
     "luxon": "^3.7.2",
-    "markdown-it": "^14.3.0",
-    "markdown-it-footnote": "^4.0.0",
-    "pagefind": "^1.5.2"
+    "markdown-it": "^15.1.1",
+    "markdown-it-footnote": "^4.1.0",
+    "pagefind": "^1.6.0"
   }
 }
