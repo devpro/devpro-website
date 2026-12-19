@@ -1,4 +1,4 @@
-/** Records what a plugin registers, so that a test calls a filter or a collection without a site build. */
+// records plugin registrations so unit tests can invoke filters and collections without a full build
 export function fakeEleventyConfig() {
   const config = {
     filters: {},

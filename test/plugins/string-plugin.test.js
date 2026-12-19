@@ -6,20 +6,20 @@ import { fakeEleventyConfig } from './eleventy-config.js';
 const config = fakeEleventyConfig();
 stringPlugin(config);
 
-test('capitalize changes the first letter of each word only', () => {
+test('capitalize uppercases only the first letter of each word', () => {
   assert.equal(config.filters.capitalize('azure devOps'), 'Azure DevOps');
 });
 
-test('replaceHyphens writes spaces', () => {
+test('replaceHyphens replaces hyphens with spaces', () => {
   assert.equal(config.filters.replaceHyphens('open-source-tool'), 'open source tool');
 });
 
-test('trim removes the spaces around a text and returns another value as it is', () => {
+test('trim strips surrounding whitespace from strings and leaves other values unchanged', () => {
   assert.equal(config.filters.trim('  text\n'), 'text');
   assert.equal(config.filters.trim(undefined), undefined);
 });
 
-test('a missing text stays missing', () => {
+test('capitalize and replaceHyphens return empty or missing values unchanged', () => {
   assert.equal(config.filters.capitalize(undefined), undefined);
   assert.equal(config.filters.replaceHyphens(''), '');
 });

@@ -9,11 +9,11 @@ import { fakeEleventyConfig } from './eleventy-config.js';
 const config = fakeEleventyConfig();
 await imagePlugin(config);
 
-test('a page without an image has no address for it', async () => {
+test('getTransformedUrl returns null when the image source is empty', async () => {
   assert.equal(await config.filters.getTransformedUrl(undefined, {}), null);
 });
 
-test('the image of a page is written next to the page, under the address of the page', async (t) => {
+test('getTransformedUrl writes the resized image beside the page output', async (t) => {
   const output = mkdtempSync(join(tmpdir(), 'devpro-website-'));
   t.after(() => rmSync(output, { recursive: true }));
   const page = { inputPath: 'src/pages/about.md', outputPath: join(output, 'index.html'), url: '/about/' };

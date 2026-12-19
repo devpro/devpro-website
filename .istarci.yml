@@ -1,11 +1,7 @@
 # yaml-language-server: $schema=http://127.0.0.1:7842/assets/istarci.schema.json
-# Settings of this repository, over those of ~/.istarci/config.yml, which istarci docs configuration describes.
-
 runner:
   images:
-    # Chromium loads system libraries that only this image carries.
     "build-test*": ghcr.io/devpro/ubuntu-node-playwright:latest
-  # fails the run with the quality gate of the local SonarQube, the only Sonar server of this repository
   sonarqube:
     gate: true
     profile: Sonar way comprehensive
@@ -18,3 +14,9 @@ workflow:
     - actions/*
     - github/*
     - devpro/github-workflow-parts/*
+  exclude:
+    - deploy.yml
+
+vars:
+  SONAR_ORG: local
+  SONAR_PROJECT_KEY: devpro-website

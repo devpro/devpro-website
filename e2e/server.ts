@@ -2,7 +2,7 @@ import { createReadStream, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize } from 'node:path';
 
-// Serves the built site as GitHub Pages does, so the suite checks what is deployed rather than the dev server.
+// serves _site with GitHub Pages rules so tests verify the production build rather than the dev server
 const root = join(import.meta.dirname, '../_site');
 const port = Number(process.env.E2E_PORT ?? 4598);
 const types: Record<string, string> = {
@@ -43,7 +43,7 @@ createServer((request, response) => {
     createReadStream(file).pipe(response);
     return;
   }
-  // A folder answers with a redirect to its trailing slash, as GitHub Pages does, so relative links resolve the same way.
+  // redirects directory paths to a trailing slash to match GitHub Pages, so relative links resolve inside the folder
   if (fileOf(join(path, 'index.html'))) {
     if (!url.pathname.endsWith('/')) {
       response.writeHead(301, { location: `${url.pathname}/${url.search}` }).end();

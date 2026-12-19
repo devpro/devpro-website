@@ -4,11 +4,6 @@ export default async function sitemapPlugin(eleventyConfig) {
       return item.url &&
         !item.data.excludeFromSitemap;
     });
-    // notPaginated.forEach(p => {
-    //   if (p.url) {
-    //     console.log(`  URL: ${p.url} | Template: ${p.inputPath.split('/').pop()} |  ${p.data?.pagination}`);
-    //   }
-    // });
     return pages;
   });
 }

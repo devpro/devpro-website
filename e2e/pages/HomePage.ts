@@ -1,7 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import { SitePage } from './SitePage.ts';
 
-/** The home page, with its welcome text, the three most recent posts and the latest news. */
 export class HomePage extends SitePage {
   readonly welcome: Locator;
   readonly recentPosts: Locator;

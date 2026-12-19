@@ -4,7 +4,7 @@ import websiteData from '../../src/_data/website.js';
 import feedPlugin from '../../src/_plugins/feed-plugin.js';
 import { fakeEleventyConfig } from './eleventy-config.js';
 
-test('the feed holds the posts and the address of the website', () => {
+test('registers the Atom feed for posts with site metadata', () => {
   const config = fakeEleventyConfig();
   feedPlugin(config);
   const [{ options }] = config.plugins;

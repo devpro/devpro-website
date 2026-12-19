@@ -6,14 +6,14 @@ import { fakeEleventyConfig } from './eleventy-config.js';
 const config = fakeEleventyConfig();
 arrayPlugin(config);
 
-test('first returns the start of the list and leaves the list as it is', () => {
+test('first returns the leading items without mutating the input array', () => {
   const list = [1, 2, 3];
   assert.deepEqual(config.filters.first(list, 2), [1, 2]);
   assert.deepEqual(config.filters.first(list, 5), [1, 2, 3]);
   assert.deepEqual(list, [1, 2, 3]);
 });
 
-test('withAnyTag keeps the items that share a tag, and accepts an item without tags', () => {
+test('withAnyTag keeps items matching any tag and skips untagged items', () => {
   const azure = { data: { tags: ['posts', 'azure'] } };
   const linux = { data: { tags: ['posts', 'linux'] } };
   const untagged = { data: {} };

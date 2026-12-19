@@ -1,7 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import { SitePage } from './SitePage.ts';
 
-/** The blog, with its links to the posts of each year and the most recent posts. */
 export class BlogPage extends SitePage {
   readonly years: Locator;
   readonly recentPosts: Locator;
@@ -16,12 +15,12 @@ export class BlogPage extends SitePage {
     await super.goto('/blog/');
   }
 
-  // A year is a link styled as a button, so its role is button.
+  // queries the button role, because year links carry role="button" for Pico CSS styling
   year(year: number): Locator {
     return this.page.getByRole('main').getByRole('button', { name: String(year), exact: true });
   }
 
-  // A post is a card whose whole surface is the link.
+  // matches by text instead of accessible name, because the link wraps the entire card including date and excerpt
   post(title: string): Locator {
     return this.page.getByRole('main').getByRole('link').filter({ hasText: title }).first();
   }

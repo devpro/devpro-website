@@ -4,7 +4,7 @@
 
 ### Dependencies
 
-The website is using:
+The website uses:
 
 1. [Eleventy (11ty)](https://www.11ty.dev/) as static site generator (HTML builder)
 
@@ -37,12 +37,12 @@ The website is using:
 ├── src/
 │   ├── _data/
 │   │   └── news/
-│   │       └── 2025.css
+│   │       └── 2025.yaml
 │   │   ├── <type>.js
 │   │   ├── <type>.json
 │   │   └── <type>.yaml
-│   ├── _include/
-│   │   └── <part>.json
+│   ├── _includes/
+│   │   └── <part>.njk
 │   ├── _layouts/
 │   │   └── <part>.njk
 │   ├── _plugins/
@@ -72,7 +72,8 @@ The website is using:
 
 ## Local run
 
-[Task](https://taskfile.dev) runs the commands, `task` listing them.
+[Task](https://taskfile.dev) runs project commands.
+Run `task` to list them.
 
 Install the npm packages and the Playwright browser:
 
@@ -88,7 +89,7 @@ task start
 
 ## Unit tests
 
-The [test runner of Node.js](https://nodejs.org/api/test.html) checks the filters and the collections of `src/_plugins`.
+The [Node.js test runner](https://nodejs.org/api/test.html) tests the filters and collections in `src/_plugins`.
 
 ```bash
 task test:unit
@@ -96,16 +97,16 @@ task test:unit
 
 ## End-to-end tests
 
-[Playwright](https://playwright.dev) checks the built site, served from `_site` as GitHub Pages does.
-A page object of `e2e/pages` holds the locators of a page, and the specs of `e2e/tests` only use them.
-The `build-test` job of the CI runs them, IstarCI giving it the Playwright image of `.istarci.yml`.
+[Playwright](https://playwright.dev) tests the built site served from `_site`, matching GitHub Pages.
+Page objects in `e2e/pages` hold the locators, and specs in `e2e/tests` use only those page objects.
+The CI `build-test` job runs these tests, and `.istarci.yml` sets the Playwright image for local CI runs.
 
 ```bash
 task test:e2e
 task test:e2e -- tests/search.spec.ts
 ```
 
-Screenshots of every page, at three widths in both themes, land in `e2e/screenshots`:
+Capture screenshots of every page at three widths in both themes into `e2e/screenshots`:
 
 ```bash
 task test:screenshots
@@ -115,9 +116,9 @@ task test:screenshots
 
 Some posts up to 2023 come from `blog-bertrand-thomas.devpro.fr`, a WordPress site on OVH.
 `legacy/blog-bertrand-thomas/.htaccess` redirects each old address to its new page.
-It goes in the root folder of that site on OVH, in place of the WordPress file, and the domain must stay attached to the hosting.
+Deploy it to the root folder of that site on OVH instead of the WordPress file, and keep the domain attached to the hosting.
 
-The address of a post comes from its title, so a title change needs the same change in this file.
+Post URLs come from post titles, so update this file whenever a migrated post title changes.
 
 ## Tips
 
@@ -135,13 +136,4 @@ The address of a post comes from its title, so a title change needs the same cha
 {% endfor %}
 ```
 
-- Eleventy ignore files in folders starting with an underscore while building site files
-
-## Run the pipeline locally
-
-[IstarCI](https://github.com/devpro/istarci) runs the GitHub Actions pipeline in Docker before the push.
-`istarci add` and `istarci install-hook` set it up for this repository.
-The run analyses the code in the local SonarQube of IstarCI, and fails when the quality gate fails.
-`istarci sonarqube report` says why, and an accepted finding goes in `sonar-project.properties` with its reason.
-GitHub runs the same tests without this analysis.
-`task ci:wait` waits for the run of the last commit and prints the log of each job that failed.
+- Eleventy ignores files in folders starting with an underscore when building the site

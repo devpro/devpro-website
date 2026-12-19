@@ -32,8 +32,6 @@ export default function contentPlugin(eleventyConfig, markdownParser) {
 
   eleventyConfig.addCollection("guidesByCategory", function (collectionApi) {
     const guides = collectionApi.getFilteredByGlob("src/guides/*.md");
-    // console.log(`\nGuides found: ${guides.length}`);
-    // guides.forEach(guide => console.log("  →", guide.inputPath));
     const map = {};
     guides.forEach(guide => {
       const category = guide.data.category || "Uncategorized";

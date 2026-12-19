@@ -5,7 +5,7 @@ import { expect, test } from '../fixtures.ts';
 const menu = [['Blog', '/blog/'], ['Guides', '/guides/'], ['Projects', '/projects/'], ['Services', '/services/']] as const;
 const footer = [['About', '/about/'], ['Talks', '/talks/'], ['News', '/news/'], ['Legal Mentions', '/legal-mentions/']] as const;
 
-test('the home page welcomes, with the recent posts and the latest news', async ({ ui: { home } }) => {
+test('home page shows welcome heading, recent posts, and latest news', async ({ ui: { home } }) => {
   await home.goto();
   await expect(home.welcome).toBeVisible();
   await expect(home.postLinks()).toHaveCount(3);
@@ -14,7 +14,7 @@ test('the home page welcomes, with the recent posts and the latest news', async 
 });
 
 for (const [title, path] of menu) {
-  test(`the menu opens ${title}, marked as the current page`, async ({ page, ui: { home, site } }) => {
+  test(`top menu opens ${title} and marks it as current`, async ({ page, ui: { home, site } }) => {
     await home.goto();
     await home.openFromMenu(title);
     await expect(page).toHaveURL(path);
@@ -24,7 +24,7 @@ for (const [title, path] of menu) {
 }
 
 for (const [label, path] of footer) {
-  test(`the footer opens ${label}`, async ({ page, ui: { home, site } }) => {
+  test(`footer opens ${label}`, async ({ page, ui: { home, site } }) => {
     await home.goto();
     await home.footerLink(label).click();
     await expect(page).toHaveURL(path);
@@ -32,15 +32,15 @@ for (const [label, path] of footer) {
   });
 }
 
-// The redirection names the production address, so it is read rather than followed out of the local site.
-test('a page that moved redirects to its new address', async ({ request }) => {
+// inspects the meta refresh target instead of following it, because the redirect points to the production domain
+test('moved page redirects to its new URL', async ({ request }) => {
   const moved = await (await request.get('/choosing-a-minio-container-image/')).text();
   expect(moved).toContain('url=https://devpro.fr/minio-container-images-gone-best-alternatives-2025/');
   expect((await request.get('/minio-container-images-gone-best-alternatives-2025/')).ok()).toBe(true);
 });
 
-// The address of a post comes from its title, so a new title breaks the redirection of the old blog unless both change.
-test('the old blog redirects to pages that exist', async ({ request }) => {
+// catches stale legacy redirects when a post title changes its URL slug
+test('legacy blog redirects point to existing pages', async ({ request }) => {
   const rules = readFileSync(join(import.meta.dirname, '../../legacy/blog-bertrand-thomas/.htaccess'), 'utf8');
   const paths = [...rules.matchAll(/ https:\/\/devpro\.fr(\S+) \[R=301/g)].map((match) => match[1]);
   expect(paths.length).toBeGreaterThan(18);
@@ -49,7 +49,18 @@ test('the old blog redirects to pages that exist', async ({ request }) => {
   }
 });
 
-test('the feed, the sitemap and robots.txt are served', async ({ request }) => {
+test('sitemap lists existing pages and excludes redirects', async ({ request }) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  const paths = [...sitemap.matchAll(/<loc>https:\/\/devpro\.fr([^<]*)<\/loc>/g)].map((match) => match[1]);
+  expect(paths).toEqual(expect.arrayContaining(['/', '/about/', '/new-devpro-website-is-live/']));
+  expect(paths).not.toContain('/choosing-a-minio-container-image/');
+  expect(sitemap.match(/<lastmod>\d{4}-\d{2}-\d{2}T[^<]+<\/lastmod>/g)).toHaveLength(paths.length);
+  for (const path of paths) {
+    expect((await request.get(path, { maxRedirects: 0 })).status(), path).toBe(200);
+  }
+});
+
+test('site serves feed.xml, sitemap.xml, and robots.txt', async ({ request }) => {
   for (const path of ['/feed.xml', '/sitemap.xml', '/robots.txt']) {
     expect((await request.get(path)).ok(), path).toBe(true);
   }
