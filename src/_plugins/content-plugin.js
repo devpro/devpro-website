@@ -8,6 +8,11 @@ export default function (eleventyConfig, markdownParser) {
     return markdownParser.renderInline(content);
   });
 
+  // keeps the text of the links only, because a card is a link and HTML forbids a link in a link
+  eleventyConfig.addFilter('stripLinks', (html) => {
+    return html.replace(/<\/?a\b[^>]*>/g, '');
+  });
+
   eleventyConfig.addFilter("filterByYear", (posts, year) => {
     return posts.filter(post => {
       const postYear = new Date(post.date).getFullYear();

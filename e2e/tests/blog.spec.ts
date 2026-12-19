@@ -33,3 +33,12 @@ test('the images of a post are resized and load', async ({ ui: { site } }) => {
   await expect(image).toBeVisible();
   expect(await image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
 });
+
+// A card is one link, and a link in its excerpt ends it early, so the rest of the card is no longer clickable.
+test('the excerpt of a card holds no link', async ({ ui: { site } }) => {
+  for (const year of [2019, 2020, 2021, 2023]) {
+    await site.goto(`/blog/${year}/`);
+    await expect(site.page.locator('article small').first()).toBeVisible();
+    await expect(site.page.locator('article small a')).toHaveCount(0);
+  }
+});

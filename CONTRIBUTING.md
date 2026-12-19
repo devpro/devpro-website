@@ -103,6 +103,14 @@ Screenshots of every page, at three widths in both themes, land in `e2e/screensh
 task test:screenshots
 ```
 
+## Old blog
+
+Some posts up to 2023 come from `blog-bertrand-thomas.devpro.fr`, a WordPress site on OVH.
+`legacy/blog-bertrand-thomas/.htaccess` redirects each old address to its new page.
+It goes in the root folder of that site on OVH, in place of the WordPress file, and the domain must stay attached to the hosting.
+
+The address of a post comes from its title, so a title change needs the same change in this file.
+
 ## Tips
 
 - Get collection length

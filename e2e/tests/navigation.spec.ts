@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { expect, test } from '../fixtures.ts';
 
 const menu = [['Blog', '/blog/'], ['Guides', '/guides/'], ['Projects', '/projects/'], ['Services', '/services/']] as const;
@@ -35,6 +37,16 @@ test('a page that moved redirects to its new address', async ({ request }) => {
   const moved = await (await request.get('/choosing-a-minio-container-image/')).text();
   expect(moved).toContain('url=https://devpro.fr/minio-container-images-gone-best-alternatives-2025/');
   expect((await request.get('/minio-container-images-gone-best-alternatives-2025/')).ok()).toBe(true);
+});
+
+// The address of a post comes from its title, so a new title breaks the redirection of the old blog unless both change.
+test('the old blog redirects to pages that exist', async ({ request }) => {
+  const rules = readFileSync(join(import.meta.dirname, '../../legacy/blog-bertrand-thomas/.htaccess'), 'utf8');
+  const paths = [...rules.matchAll(/ https:\/\/devpro\.fr(\S+) \[R=301/g)].map((match) => match[1]);
+  expect(paths.length).toBeGreaterThan(18);
+  for (const path of paths) {
+    expect((await request.get(path, { maxRedirects: 0 })).status(), path).toBe(200);
+  }
 });
 
 test('the feed, the sitemap and robots.txt are served', async ({ request }) => {

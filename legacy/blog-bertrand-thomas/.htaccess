@@ -1,0 +1,38 @@
+# sends each address of blog-bertrand-thomas.devpro.fr to its page on devpro.fr
+# replaces the WordPress .htaccess at the root folder of the site on OVH, which routes every address to index.php
+
+RewriteEngine On
+
+# keeps the certificate renewal of the host working, because Let's Encrypt reads its challenge there
+RewriteRule ^\.well-known/ - [L]
+
+# posts
+RewriteRule ^2016/07/17/return-of-the-blog(/.*)?$ https://devpro.fr/return-of-the-blog/ [R=301,L,QSD]
+RewriteRule ^2016/07/17/chicago-visit-may-2016(/.*)?$ https://devpro.fr/chicago-visit-may-2016/ [R=301,L,QSD]
+RewriteRule ^2017/11/25/fix-windows-10-net-2-0-net-3-5-feature-installation-error(/.*)?$ https://devpro.fr/how-to-fix-net-framework-3-5-feature-installation-error/ [R=301,L,QSD]
+RewriteRule ^2017/11/25/culture-devops-extrait-entretien-trsb(/.*)?$ https://devpro.fr/culture-devops-extrait-de-l-entretien-avec-trsb/ [R=301,L,QSD]
+RewriteRule ^2019/02/03/create-angular-asp-net-core-application-push-azure(/.*)?$ https://devpro.fr/create-an-angular-7-asp-net-core-2-2-application-and-push-it-to-azure/ [R=301,L,QSD]
+RewriteRule ^2019/10/24/api-authentication-with-asp-net-core-3-0-and-firebase(/.*)?$ https://devpro.fr/api-authentication-with-asp-net-core-3-0-and-firebase/ [R=301,L,QSD]
+RewriteRule ^2020/01/27/fix-breaking-change-asp-net-core-3-integration-tests-selenium(/.*)?$ https://devpro.fr/quick-fix-for-integration-testing-with-selenium-in-asp-net-core-3-1/ [R=301,L,QSD]
+RewriteRule ^2020/06/30/deploy-an-angular-application-to-azure-app-service(/.*)?$ https://devpro.fr/deploy-an-angular-application-to-azure-app-service/ [R=301,L,QSD]
+RewriteRule ^2020/06/30/update-an-azure-devops-variable-group-from-a-pipeline(/.*)?$ https://devpro.fr/update-a-library-variable-from-a-pipeline-in-azure-devops/ [R=301,L,QSD]
+RewriteRule ^2021/05/26/azure-build-pipelines-protip-customize-git-checkout(/.*)?$ https://devpro.fr/azure-build-pipelines-protip-1-customize-git-checkout/ [R=301,L,QSD]
+RewriteRule ^2021/12/24/ansible-and-private-networks(/.*)?$ https://devpro.fr/ansible-and-private-networks/ [R=301,L,QSD]
+RewriteRule ^2022/03/09/mock-rest-api-calls-with-mockoon(/.*)?$ https://devpro.fr/mock-rest-api-calls-with-mockoon/ [R=301,L,QSD]
+RewriteRule ^2022/10/24/run-gitlab-pipelines-on-windows-server(/.*)?$ https://devpro.fr/run-gitlab-pipelines-on-windows-server/ [R=301,L,QSD]
+RewriteRule ^2023/03/13/create-presentation-slides-from-code(/.*)?$ https://devpro.fr/create-presentation-slides-from-code/ [R=301,L,QSD]
+RewriteRule ^2023/03/13/manage-your-gitlab-pipelines-like-a-pro-with-r2devops(/.*)?$ https://devpro.fr/manage-your-gitlab-pipelines-like-a-pro-with-r2devops/ [R=301,L,QSD]
+RewriteRule ^2023/08/22/aks-startup-error-token-refresh-failed-with-invalid-client-secret-error(/.*)?$ https://devpro.fr/aks-startup-error-token-refresh-failed-with-invalid-client-secret-error/ [R=301,L,QSD]
+RewriteRule ^2023/08/25/automate-neuvector-installation-and-management-with-fleet-the-gitops-way(/.*)?$ https://devpro.fr/automate-neuvector-installation-and-management-with-fleet-the-gitops-way/ [R=301,L,QSD]
+RewriteRule ^2023/09/25/install-rancher-on-azure-kubernetes-service-aks(/.*)?$ https://devpro.fr/install-rancher-on-azure-kubernetes-service-aks/ [R=301,L,QSD]
+
+# pages and feed
+RewriteRule ^about/?$ https://devpro.fr/about/ [R=301,L,QSD]
+RewriteRule ^feed(/.*)?$ https://devpro.fr/feed.xml [R=301,L,QSD]
+
+# sends the home page, the archives, the categories and the tags to the blog, as they have no equivalent page
+RewriteRule ^(index\.php)?$ https://devpro.fr/blog/ [R=301,L,QSD]
+RewriteRule ^(category|tag|author|page|[0-9]{4})(/.*)?$ https://devpro.fr/blog/ [R=301,L,QSD]
+
+# answers the rest, such as the WordPress files and the login page, as gone
+RewriteRule ^ - [G,L]
