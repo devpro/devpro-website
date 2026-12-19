@@ -27,6 +27,11 @@ tasks:
     cmds:
       - npm start
 
+  test:unit:
+    desc: Run the unit tests of the Eleventy plugins
+    cmds:
+      - npm test
+
   test:e2e:
     desc: Run the Playwright suite against the built site, one spec with -- tests/<spec>
     deps: [build]

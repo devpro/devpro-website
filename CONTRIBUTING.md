@@ -86,6 +86,14 @@ Run the website with hot reload:
 task start
 ```
 
+## Unit tests
+
+The [test runner of Node.js](https://nodejs.org/api/test.html) checks the filters and the collections of `src/_plugins`.
+
+```bash
+task test:unit
+```
+
 ## End-to-end tests
 
 [Playwright](https://playwright.dev) checks the built site, served from `_site` as GitHub Pages does.
@@ -133,4 +141,7 @@ The address of a post comes from its title, so a title change needs the same cha
 
 [IstarCI](https://github.com/devpro/istarci) runs the GitHub Actions pipeline in Docker before the push.
 `istarci add` and `istarci install-hook` set it up for this repository.
+The run analyses the code in the local SonarQube of IstarCI, and fails when the quality gate fails.
+`istarci sonarqube report` says why, and an accepted finding goes in `sonar-project.properties` with its reason.
+GitHub runs the same tests without this analysis.
 `task ci:wait` waits for the run of the last commit and prints the log of each job that failed.

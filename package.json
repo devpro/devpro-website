@@ -9,6 +9,8 @@
     "build": "ELEVENTY_ENV=production npx @11ty/eleventy",
     "build:local": "npx @11ty/eleventy",
     "start": "npx @11ty/eleventy --serve",
+    "test": "node --test \"test/**/*.test.js\"",
+    "test:coverage": "mkdir -p coverage && node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"test/**/*.test.js\"",
     "test:e2e": "playwright test -c e2e"
   },
   "repository": {

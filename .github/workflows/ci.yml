@@ -36,3 +36,9 @@ jobs:
       # Against the site the build script puts in _site, which the end-to-end server serves.
       custom-tests: npm run test:e2e
       job-name: Build & Test
+      # analyzes only where a Sonar server is given, which is the local SonarQube of IstarCI
+      sonar-enabled: ${{ vars.SONAR_HOST_URL != '' }}
+      sonar-host-url: ${{ vars.SONAR_HOST_URL }}
+      test-script: test:coverage
+    secrets:
+      sonar-token: ${{ secrets.SONAR_TOKEN }}

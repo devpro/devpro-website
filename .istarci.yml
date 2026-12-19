@@ -5,6 +5,12 @@ runner:
   images:
     # Chromium loads system libraries that only this image carries.
     "build-test*": ghcr.io/devpro/ubuntu-node-playwright:latest
+  # fails the run with the quality gate of the local SonarQube, the only Sonar server of this repository
+  sonarqube:
+    gate: true
+    profile: Sonar way comprehensive
+    projects:
+      - devpro-website
 
 workflow:
   onDisallowedAction: fail
