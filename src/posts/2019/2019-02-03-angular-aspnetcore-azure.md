@@ -206,7 +206,7 @@ The "Azure App Service deployment" is easy to configure and will get you started
 
 ![Release pipeline in Azure DevOps](../images/angular-aspnetcore-cd-pipeline.png)
 
-Final step is to create a package it and release it, wait for the deployment and "Voilà" !.
+Final step is to create a package it and release it, wait for the deployment and "Voilà"!
 
 This is it!
 If you are working on this stack and have some issues, I hope it will help you find quickly how to fix them.
