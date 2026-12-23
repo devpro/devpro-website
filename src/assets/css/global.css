@@ -269,12 +269,12 @@ body > header.site-header {
 
 .site-header .main-menu a:hover,
 .site-header .icon-button:hover {
-  background: rgb(255 255 255 / 12%);
+  background: #1f3a56;
   color: #ffffff;
 }
 
 .site-header .main-menu a[aria-current] {
-  background: rgb(255 255 255 / 16%);
+  background: #29435e;
   color: #ffffff;
 }
 
