@@ -4,11 +4,11 @@ permalink: /services/index.html
 ---
 
 <p>Here is a high-level overview of the services I provide to organizations, either as a freelancer or on short or long-term contracts.</p>
-<p>For more information or to discuss your needs, please feel free to reach out via the <a href="/contact">Contact</a> page.
-<br>
+<p>For more information or to discuss your needs, please feel free to reach out via the <a href="/contact">Contact</a> page.</p>
 
+<div class="card-grid services">
 {% for service in services %}
-<article>
+<article class="service">
   <h2>{{ service.name }}</h2>
   <p>{{ service.description }}</p>
   <details>
@@ -24,10 +24,10 @@ permalink: /services/index.html
         {% if mission.location %}
         <strong>Location:</strong> {{ mission.location }}<br>
         {% endif %}
-        <br>
       </li>
       {% endfor %}
     </ul>
   </details>
 </article>
 {% endfor %}
+</div>

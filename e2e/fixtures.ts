@@ -14,7 +14,8 @@ export type Pages = ReturnType<typeof pagesOf>;
 
 export const test = base.extend<{ ui: Pages }>({
   page: async ({ page }, use) => {
-    await page.route('**/gc.zgo.at/**', (route) => route.abort());
+    // blocks every other site, so that the statistics, the videos and the slides never slow down or change a test
+    await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
     await use(page);
   },
   ui: async ({ page }, use) => {

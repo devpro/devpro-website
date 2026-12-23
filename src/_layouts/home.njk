@@ -2,16 +2,24 @@
 layout: base
 ---
 
-<div class="welcome">
-  {{ content | safe }}
-</div>
+<section class="hero">
+  <div class="hero-text">
+    <h1>Welcome to my digital hub</h1>
+    {{ content | safe }}
+    <p class="hero-actions">
+      <a href="/blog" class="button">Read the blog</a>
+      <a href="/services" class="button outline">See the services</a>
+    </p>
+  </div>
+  <img src="pages/images/bertrand-devopsdays23.jpg" alt="{{ website.author.name }} speaking at DevOpsDays Geneva 2023" loading="eager">
+</section>
 
-<div class="grid">
+<div class="grid home-lists">
   <div>
     <h2>Recent blog posts</h2>
     <div>
       {%- for post in collections.posts | reverse | first(3) %}
-      <div>
+      <div class="entry">
         <div>
           <small><time datetime="{{ post.date | htmlDateString }}">{{ post.date | readableDate }}</time></small>
         </div>
@@ -30,7 +38,7 @@ layout: base
     <h2>Latest news</h2>
     <div>
       {%- for news in news['2025'] | reverse | first(3) %}
-      <div>
+      <div class="entry">
         <div>
           <small><time datetime="{{ news.date | htmlDateString }}">{{ news.date | readableDate }}</time></small>
         </div>

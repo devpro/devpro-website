@@ -20,6 +20,7 @@ for (const [title, path] of menu) {
     await expect(page).toHaveURL(path);
     await expect(site.title).toHaveText(title);
     await expect(site.breadcrumb).toContainText(title);
+    await expect(site.menuLink(title)).toHaveAttribute('aria-current', 'page');
   });
 }
 
@@ -63,5 +64,13 @@ test('sitemap lists existing pages and excludes redirects', async ({ request }) 
 test('site serves feed.xml, sitemap.xml, and robots.txt', async ({ request }) => {
   for (const path of ['/feed.xml', '/sitemap.xml', '/robots.txt']) {
     expect((await request.get(path)).ok(), path).toBe(true);
+  }
+});
+
+// keeps the site compliant with the SIL Open Font License, which requires its text with each copy of a font
+test('site serves the license of each font', async ({ request }) => {
+  for (const font of ['montserrat', 'jetbrains-mono']) {
+    expect((await request.get(`/fonts/${font}.woff2`)).ok(), font).toBe(true);
+    expect(await (await request.get(`/fonts/${font}-license.txt`)).text(), font).toContain('SIL OPEN FONT LICENSE Version 1.1');
   }
 });

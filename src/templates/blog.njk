@@ -11,6 +11,8 @@ permalink: /blog/index.html
 </div>
 
 <h2>Most recent posts</h2>
+<div class="card-grid">
 {%- for post in collections.posts | reverse | first(10) %}
 {% include "blogpost-card.njk" %}
 {%- endfor %}
+</div>

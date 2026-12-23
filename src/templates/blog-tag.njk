@@ -14,9 +14,11 @@ excludeFromSitemap: true
 
 {%- set postsWithTag = collections[tag] %}
 {%- if postsWithTag.length %}
+  <div class="card-grid">
   {%- for post in postsWithTag | reverse %}
   {% include "blogpost-card.njk" %}
   {%- endfor %}
+  </div>
 {%- else %}
   <p>No posts found about {{ tag }}.</p>
 {%- endif %}

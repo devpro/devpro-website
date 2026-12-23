@@ -2,16 +2,17 @@
 layout: base
 ---
 
-<p>
-  <small>
+<div class="post-meta">
+  <p>
     Posted on <time datetime="{{ page.date | htmlDateString }}">{{ page.date | readableDate }}</time> by {{ author or 'Anonymous' }}
-    <br>
+  </p>
+  <p>
     {% for tag in tags %}
     {% if tag != "posts" %}
     <a href="/tags/{{ tag | slug }}" class="tag">{{ tag | capitalize }}</a>
     {% endif %}
     {% endfor %}
-  </small>
-</p>
+  </p>
+</div>
 
 {{ content | safe }}

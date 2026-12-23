@@ -3,10 +3,12 @@ export function fakeEleventyConfig() {
   const config = {
     filters: {},
     collections: {},
+    libraries: {},
     plugins: [],
     frontMatter: undefined,
     addFilter: (name, filter) => { config.filters[name] = filter; },
     addCollection: (name, collection) => { config.collections[name] = collection; },
+    amendLibrary: (name, amend) => { config.libraries[name] = amend; },
     addPlugin: (plugin, options) => { config.plugins.push({ plugin, options }); },
     setFrontMatterParsingOptions: (options) => { config.frontMatter = options; }
   };

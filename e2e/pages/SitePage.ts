@@ -12,12 +12,11 @@ export class SitePage {
   constructor(page: Page) {
     this.page = page;
     this.root = page.locator('html');
-    // scopes to the desktop list, because the header duplicates these links in a hidden mobile menu
     this.menu = page.locator('header .main-menu');
     this.breadcrumb = page.getByRole('navigation', { name: 'breadcrumb' });
     this.title = page.getByRole('heading', { level: 1 });
     this.footer = page.getByRole('contentinfo');
-    this.themeSwitcher = page.getByRole('link', { name: 'Switch theme' });
+    this.themeSwitcher = page.getByRole('button', { name: 'Switch theme' });
   }
 
   async goto(path = '/'): Promise<void> {
