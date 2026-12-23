@@ -18,7 +18,7 @@ The website uses:
 
 3. [Luxon](https://moment.github.io/luxon/) as wrapper for JavaScript dates and times
 
-4. [Prism](https://prismjs.com/) as lightweight, extensible syntax highlighter
+4. [Prism](https://prismjs.com/) as lightweight, extensible syntax highlighter, with the colors of both themes in `global.css`
 
 5. [Pagefind](https://pagefind.app/) as static search engine
 
@@ -29,6 +29,8 @@ The website uses:
     - [markdown-it/markdown-it-footnote](https://github.com/markdown-it/markdown-it-footnote)
 
 7. [js-yaml](https://github.com/nodeca/js-yaml) as YAML data loader (js/json by default with Eleventy global data)
+
+8. [Fontsource](https://fontsource.org/) as npm source of the self-hosted fonts, Montserrat (titles) and JetBrains Mono (code)
 
 ### File organization
 

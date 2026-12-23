@@ -20,6 +20,7 @@ for (const [title, path] of menu) {
     await expect(page).toHaveURL(path);
     await expect(site.title).toHaveText(title);
     await expect(site.breadcrumb).toContainText(title);
+    await expect(site.menuLink(title)).toHaveAttribute('aria-current', 'page');
   });
 }
 

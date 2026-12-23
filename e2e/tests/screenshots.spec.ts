@@ -9,6 +9,7 @@ const pages = [
   ['home', '/'],
   ['blog', '/blog/'],
   ['post', '/new-devpro-website-is-live/'],
+  ['code', '/bulk-unlist-old-nuget-package-versions/'],
   ['guides', '/guides/'],
   ['guide', '/guide/container-images/'],
   ['projects', '/projects/'],

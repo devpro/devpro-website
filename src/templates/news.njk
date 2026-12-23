@@ -8,7 +8,7 @@ permalink: /news/index.html
 <h3>{{ year }}</h3>
 <div>
   {%- for news in newsInYear | reverse %}
-  <div>
+  <div class="entry">
     <div>
       <time datetime="{{ news.date | htmlDateString }}">{{ news.date | readableDate }}</time>
     </div>
