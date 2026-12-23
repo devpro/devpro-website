@@ -1,15 +1,10 @@
 import { expect, test } from '../fixtures.ts';
+import { pageTypes } from '../pages/index.ts';
 
-const paths = [
-  '/', '/blog/', '/blog/2025/', '/guides/', '/guide/container-images/', '/projects/', '/services/', '/talks/', '/news/', '/about/', '/contact/', '/search/',
-  '/minio-container-images-gone-best-alternatives-2025/',
-  '/bulk-unlist-old-nuget-package-versions/',
-];
-
-for (const width of [320, 390, 768, 1440]) {
+for (const width of [320, 390, 768, 1440, 1920]) {
   test(`pages fit a ${width}px wide screen`, async ({ page, ui: { site } }) => {
     await page.setViewportSize({ width, height: 800 });
-    for (const path of paths) {
+    for (const [, path] of pageTypes) {
       await site.goto(path);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(overflow, path).toBeLessThanOrEqual(0);
@@ -28,6 +23,21 @@ test('body text stays at 16px on a large screen', async ({ page, ui: { site } })
   await site.goto('/about/');
   await expect(page.locator('body')).toHaveCSS('font-size', '16px');
 });
+
+// prevents a thin column between two large margins, and a content that moves from one page to the next
+for (const [width, minimum] of [[1440, 1300], [1920, 1300]] as const) {
+  test(`every page has the same content width on a ${width}px wide screen`, async ({ page, ui: { site } }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await site.goto('/');
+    const home = await page.locator('main > div').boundingBox();
+    expect(home?.width).toBeGreaterThanOrEqual(minimum);
+    for (const [, path] of pageTypes) {
+      await site.goto(path);
+      const box = await page.locator('main > div').boundingBox();
+      expect([box?.x, box?.width], path).toEqual([home?.x, home?.width]);
+    }
+  });
+}
 
 test('top menu is visible on a phone', async ({ page, ui: { site } }) => {
   await page.setViewportSize({ width: 320, height: 640 });

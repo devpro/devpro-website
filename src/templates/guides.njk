@@ -4,9 +4,17 @@ permalink: /guides/index.html
 ---
 {%- for category, guides in collections.guidesByCategory | dictsort %}
 <h2 id="{{ category | slugify }}">{{ category }}</h2>
-<ul>
+<div class="card-grid">
   {%- for guide in guides | sort(false, true, 'data.title') %}
-  <li><a href="{{ guide.url }}">{{ guide.data.title }}</a></li>
+  {%- set postsCount = collections.posts | withAnyTag(guide.data.relatedTags or []) | length %}
+  <a href="{{ guide.url }}" class="card-link">
+    <article>
+      <h3>{{ guide.data.title }}</h3>
+      {%- if postsCount %}
+      <small>{{ postsCount }} blog post{{ "s" if postsCount > 1 }}</small>
+      {%- endif %}
+    </article>
+  </a>
   {%- endfor %}
-</ul>
+</div>
 {%- endfor %}

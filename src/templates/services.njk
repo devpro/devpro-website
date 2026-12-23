@@ -6,6 +6,7 @@ permalink: /services/index.html
 <p>Here is a high-level overview of the services I provide to organizations, either as a freelancer or on short or long-term contracts.</p>
 <p>For more information or to discuss your needs, please feel free to reach out via the <a href="/contact">Contact</a> page.</p>
 
+<div class="card-grid services">
 {% for service in services %}
 <article class="service">
   <h2>{{ service.name }}</h2>
@@ -29,3 +30,4 @@ permalink: /services/index.html
   </details>
 </article>
 {% endfor %}
+</div>

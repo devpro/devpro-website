@@ -108,7 +108,7 @@ task test:e2e
 task test:e2e -- tests/search.spec.ts
 ```
 
-Capture screenshots of every page at three widths in both themes into `e2e/screenshots`:
+Capture screenshots of every page at four widths in both themes into `e2e/screenshots`:
 
 ```bash
 task test:screenshots

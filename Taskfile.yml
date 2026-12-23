@@ -39,7 +39,7 @@ tasks:
       - npm run test:e2e -- {{.CLI_ARGS}}
 
   test:screenshots:
-    desc: Capture screenshots of every page across three widths and both themes into e2e/screenshots
+    desc: Capture screenshots of every page across four widths and both themes into e2e/screenshots
     deps: [build]
     env:
       SCREENSHOTS: '1'
