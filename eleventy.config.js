@@ -30,7 +30,9 @@ export default function configureEleventy(eleventyConfig) {
     .addPassthroughCopy({
       'node_modules/@picocss/pico/css/pico.min.css': 'css/pico.min.css',
       'node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2': 'fonts/montserrat.woff2',
+      'node_modules/@fontsource-variable/montserrat/LICENSE': 'fonts/montserrat-license.txt',
       'node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2': 'fonts/jetbrains-mono.woff2',
+      'node_modules/@fontsource-variable/jetbrains-mono/LICENSE': 'fonts/jetbrains-mono-license.txt',
       'src/assets/css': 'css',
       'src/assets/images': 'images',
       'src/assets/scripts': 'scripts'

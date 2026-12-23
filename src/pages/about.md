@@ -38,3 +38,6 @@ These paradigms have not only reshaped how I approach IT but also keep me endles
 ## Credits
 
 This website is built using [Eleventy](https://www.11ty.dev/) and [Pico CSS](https://picocss.com/), both licensed under the MIT License.
+
+Its fonts are [Montserrat](https://github.com/JulietaUla/Montserrat) ([license](/fonts/montserrat-license.txt)) and
+[JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) ([license](/fonts/jetbrains-mono-license.txt)), both licensed under the SIL Open Font License 1.1.
