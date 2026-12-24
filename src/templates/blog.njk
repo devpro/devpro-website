@@ -5,7 +5,7 @@ permalink: /blog/index.html
 
 <h2>Posts by year</h2>
 <div class="year-buttons">
-  {% for year in years %}
+  {% for year in collections.postYears %}
   <a href="/blog/{{ year }}/" role="button" class="outline">{{ year }}</a>
   {% endfor %}
 </div>

@@ -58,7 +58,8 @@ The website uses:
 │   │   ├── <page>.md
 │   │   └── pages.json
 │   ├── posts/
-│   │   ├── YYYY-MM-DD-xxx.md
+│   │   ├── YYYY/
+│   │   │   └── YYYY-MM-DD-xxx.md
 │   │   └── posts.json
 │   ├── templates/
 │   │   ├── <template>.njk
@@ -88,6 +89,15 @@ Run the website with hot reload:
 ```bash
 task start
 ```
+
+## Scheduled posts
+
+The date in the file name of a post is its publishing date, in UTC.
+A build skips a post until that day, and the `Deploy` workflow builds the site every morning.
+`task start` also shows the scheduled posts.
+
+To change the day of a post, rename its file.
+GitHub disables the daily run after 60 days without activity in the repository.
 
 ## Unit tests
 

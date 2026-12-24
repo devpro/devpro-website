@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+  # publishes the posts whose date has come, away from the start of the hour, when GitHub delays the runs the most
+  schedule:
+    - cron: "7 6 * * *"
   workflow_dispatch: {}
 
 permissions:

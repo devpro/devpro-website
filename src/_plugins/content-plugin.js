@@ -15,9 +15,15 @@ export default function contentPlugin(eleventyConfig, markdownParser) {
 
   eleventyConfig.addFilter("filterByYear", (posts, year) => {
     return posts.filter(post => {
-      const postYear = new Date(post.date).getFullYear();
+      const postYear = new Date(post.date).getUTCFullYear();
       return postYear === year;
     });
+  });
+
+  // reads the years from the posts, so that a new year appears with its first post
+  eleventyConfig.addCollection("postYears", function (collectionApi) {
+    const years = collectionApi.getFilteredByTag("posts").map(post => new Date(post.date).getUTCFullYear());
+    return [...new Set(years)].sort((a, b) => a - b);
   });
 
   eleventyConfig.addCollection("tagList", function (collectionApi) {

@@ -9,6 +9,7 @@ import datePlugin from './src/_plugins/date-plugin.js';
 import feedPlugin from './src/_plugins/feed-plugin.js';
 import imagePlugin from './src/_plugins/image-plugin.js';
 import markupPlugin from './src/_plugins/markup-plugin.js';
+import schedulePlugin from './src/_plugins/schedule-plugin.js';
 import sitemapPlugin from './src/_plugins/sitemap-plugin.js';
 import stringPlugin from './src/_plugins/string-plugin.js';
 
@@ -46,6 +47,7 @@ export default function configureEleventy(eleventyConfig) {
   eleventyConfig.addPlugin(feedPlugin);
   eleventyConfig.addPlugin(imagePlugin);
   eleventyConfig.addPlugin(markupPlugin);
+  eleventyConfig.addPlugin(schedulePlugin);
   eleventyConfig.addPlugin(sitemapPlugin);
   eleventyConfig.addPlugin(stringPlugin);
 

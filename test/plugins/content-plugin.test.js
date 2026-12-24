@@ -28,6 +28,24 @@ test('filterByYear keeps only posts from the target year', () => {
   assert.deepEqual(config.filters.filterByYear([old, recent], 2017), [old]);
 });
 
+test('filterByYear reads the year in UTC', () => {
+  const zone = process.env.TZ;
+  process.env.TZ = 'America/Chicago';
+  try {
+    const newYear = { date: new Date('2027-01-01T00:00:00Z') };
+    assert.deepEqual(config.filters.filterByYear([newYear], 2027), [newYear]);
+  } finally {
+    if (zone === undefined) delete process.env.TZ;
+    else process.env.TZ = zone;
+  }
+});
+
+test('postYears returns each year with a post once, in order', () => {
+  const posts = ['2027-01-01', '2016-07-17', '2016-07-18'].map(day => ({ date: new Date(`${day}T00:00:00Z`) }));
+  const api = { getFilteredByTag: tag => (tag === 'posts' ? posts : []) };
+  assert.deepEqual(config.collections.postYears(api), [2016, 2027]);
+});
+
 test('tagList returns unique sorted tags without the posts tag', () => {
   const items = [{ data: { tags: ['posts', 'linux', 'azure'] } }, { data: { tags: ['posts', 'azure'] } }, { data: {} }];
   assert.deepEqual(config.collections.tagList({ getAll: () => items }), ['azure', 'linux']);
