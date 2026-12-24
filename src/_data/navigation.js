@@ -5,8 +5,8 @@ export default {
       url: '/blog'
     },
     {
-      title: 'Guides',
-      url: '/guides'
+      title: 'Paths',
+      url: '/paths'
     },
     {
       title: 'Projects',

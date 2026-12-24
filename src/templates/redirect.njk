@@ -3,7 +3,7 @@ pagination:
   data: redirections
   size: 1
   alias: redirect
-permalink: /{{ redirect.origin | slugify }}/
+permalink: "{{ redirect.origin }}"
 eleventyComputed:
   newLocation: "{{ website.baseUrl }}{{ redirect.destination }}"
 layout: ""

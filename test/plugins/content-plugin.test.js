@@ -50,11 +50,3 @@ test('tagList returns unique sorted tags without the posts tag', () => {
   const items = [{ data: { tags: ['posts', 'linux', 'azure'] } }, { data: { tags: ['posts', 'azure'] } }, { data: {} }];
   assert.deepEqual(config.collections.tagList({ getAll: () => items }), ['azure', 'linux']);
 });
-
-test('guidesByCategory groups guides by category and puts missing ones under Uncategorized', () => {
-  const containers = { data: { category: 'Containers' } };
-  const images = { data: { category: 'Containers' } };
-  const other = { data: {} };
-  const api = { getFilteredByGlob: () => [containers, images, other] };
-  assert.deepEqual(config.collections.guidesByCategory(api), { Containers: [containers, images], Uncategorized: [other] });
-});

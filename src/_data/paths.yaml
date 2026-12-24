@@ -1,0 +1,78 @@
+# orders the posts of each path by hand, and names a post by its file name without the date
+- title: Secure containers and dependencies
+  slug: secure-containers-and-dependencies
+  description: Choose what goes into an application, from the base image to the npm packages, and protect the place where it is built.
+  posts:
+    - name: secured-images-lockin
+      why: Start with the base image, and what a vendor-specific distribution really costs.
+    - name: minio-distribution
+      why: See a real case, when a popular project stops the publication of its images.
+    - name: docker-socket-ci
+      why: Protect the machine that builds the images.
+    - name: malicious-npm-packages-scanner
+      why: Look at the packages inside the image, and at what a vulnerability scanner does not see.
+    - name: nodejs-sqlite-scrypt-native-addons
+      why: Reduce the number of dependencies, with an example in Node.js.
+
+- title: Kubernetes on Azure
+  slug: kubernetes-on-azure
+  description: Install a management platform on Azure Kubernetes Service (AKS), expose applications, and repair a cluster that does not start.
+  posts:
+    - name: rancher-aks
+      why: Create a cluster and install Rancher to manage it.
+    - name: ngrok-aks
+      why: Expose an application of the cluster with ngrok.
+    - name: aks-invalid-client-secret
+      why: Repair a cluster that fails to start with an invalid client secret.
+
+- title: CI you can trust
+  slug: ci-you-can-trust
+  description: Find why a pipeline fails without a reason, or passes when it should not, and make its result reliable.
+  posts:
+    - name: passes-locally-fails-github-actions
+      why: Learn the differences between a local machine and a CI runner.
+    - name: bash-grep-q-pipefail
+      why: Correct the scripts, where a check can fail because it found the text.
+    - name: flaky-browser-tests-docker-network
+      why: Remove a random network error from the browser tests.
+    - name: docker-rm-anonymous-volumes
+      why: Keep the disk of the runner clean after the tests.
+    - name: arm64-qemu-function-not-implemented
+      why: Run the images of another processor without a surprise.
+    - name: signed-test-results-git-notes
+      why: Attach the proof of the tests to the commit.
+
+- title: Windows containers
+  slug: windows-containers
+  description: Run CI jobs in Windows containers, and solve the performance problems that Linux containers do not have.
+  posts:
+    - name: gitlab-windows-server
+      why: Set up GitLab pipelines on Windows Server.
+    - name: windows-container-slow-git
+      why: Make Git fast again in the container.
+    - name: windows-container-slow-stop
+      why: Find the process that keeps a container from stopping.
+
+- title: Kubernetes pitfalls
+  slug: kubernetes-pitfalls
+  description: Avoid the errors that Kubernetes does not show, in the tests, on the local cluster and in the code that calls its API.
+  posts:
+    - name: kubernetes-rbac-tests-prove-nothing
+      why: Check that a test of permissions can really fail.
+    - name: microk8s-docker-pod-restarts
+      why: Explain the restarts of a local cluster that shares its machine with Docker.
+    - name: not-found-is-not-unknown
+      why: Write a cleanup job that does not delete a working resource.
+
+- title: Develop on Windows with WSL
+  slug: develop-on-windows-with-wsl
+  description: Work every day with Linux tools on a Windows machine, without the usual problems of disk, Git and network.
+  posts:
+    - name: wsl-disk-image-space
+      why: Get the disk space back, and keep it under control.
+    - name: git-hooks-wsl-windows
+      why: Use the same Git hooks from Linux and from Windows.
+    - name: wsl2-kubectl-logs-certificate
+      why: Repair a local Kubernetes cluster after a network change.
+    - name: wsl-surprises-tool-authors
+      why: Go further, with three behaviors to know before writing a tool for WSL.

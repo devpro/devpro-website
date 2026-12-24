@@ -99,6 +99,12 @@ A build skips a post until that day, and the `Deploy` workflow builds the site e
 To change the day of a post, rename its file.
 GitHub disables the daily run after 60 days without activity in the repository.
 
+## Learning paths
+
+`src/_data/paths.yaml` lists the paths, with their posts in reading order.
+A post is named by its file name without the date, and an unknown name stops the build.
+A scheduled post joins its path on its publishing day, and a path appears when two of its posts are published.
+
 ## Unit tests
 
 The [Node.js test runner](https://nodejs.org/api/test.html) tests the filters and collections in `src/_plugins`.

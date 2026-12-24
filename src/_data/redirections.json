@@ -2,5 +2,13 @@
   {
     "origin": "/choosing-a-minio-container-image/",
     "destination": "/minio-container-images-gone-best-alternatives-2025/"
+  },
+  {
+    "origin": "/guides/",
+    "destination": "/paths/"
+  },
+  {
+    "origin": "/guide/container-images/",
+    "destination": "/paths/secure-containers-and-dependencies/"
   }
 ]

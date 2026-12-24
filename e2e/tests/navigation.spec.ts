@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from '../fixtures.ts';
 
-const menu = [['Blog', '/blog/'], ['Guides', '/guides/'], ['Projects', '/projects/'], ['Services', '/services/']] as const;
+const menu = [['Blog', '/blog/'], ['Paths', '/paths/'], ['Projects', '/projects/'], ['Services', '/services/']] as const;
 const footer = [['About', '/about/'], ['Talks', '/talks/'], ['News', '/news/'], ['Legal Mentions', '/legal-mentions/']] as const;
 
 test('home page shows welcome heading, recent posts, and latest news', async ({ ui: { home } }) => {
@@ -18,8 +18,8 @@ for (const [title, path] of menu) {
     await home.goto();
     await home.openFromMenu(title);
     await expect(page).toHaveURL(path);
-    await expect(site.title).toHaveText(title);
-    await expect(site.breadcrumb).toContainText(title);
+    await expect(site.title).toContainText(title, { ignoreCase: true });
+    await expect(site.breadcrumb).toContainText(title, { ignoreCase: true });
     await expect(site.menuLink(title)).toHaveAttribute('aria-current', 'page');
   });
 }
@@ -40,6 +40,14 @@ test('moved page redirects to its new URL', async ({ request }) => {
   expect((await request.get('/minio-container-images-gone-best-alternatives-2025/')).ok()).toBe(true);
 });
 
+// protects the links to the guides, which the learning paths replace
+test('guides redirect to the learning paths', async ({ request }) => {
+  for (const [origin, destination] of [['/guides/', '/paths/'], ['/guide/container-images/', '/paths/secure-containers-and-dependencies/']]) {
+    expect(await (await request.get(origin)).text(), origin).toContain(`url=https://devpro.fr${destination}"`);
+    expect((await request.get(destination)).ok(), destination).toBe(true);
+  }
+});
+
 // catches stale legacy redirects when a post title changes its URL slug
 test('legacy blog redirects point to existing pages', async ({ request }) => {
   const rules = readFileSync(join(import.meta.dirname, '../../legacy/blog-bertrand-thomas/.htaccess'), 'utf8');
@@ -53,7 +61,7 @@ test('legacy blog redirects point to existing pages', async ({ request }) => {
 test('sitemap lists existing pages and excludes redirects', async ({ request }) => {
   const sitemap = await (await request.get('/sitemap.xml')).text();
   const paths = [...sitemap.matchAll(/<loc>https:\/\/devpro\.fr([^<]*)<\/loc>/g)].map((match) => match[1]);
-  expect(paths).toEqual(expect.arrayContaining(['/', '/about/', '/new-devpro-website-is-live/']));
+  expect(paths).toEqual(expect.arrayContaining(['/', '/about/', '/new-devpro-website-is-live/', '/paths/', '/paths/kubernetes-on-azure/']));
   expect(paths).not.toContain('/choosing-a-minio-container-image/');
   expect(sitemap.match(/<lastmod>\d{4}-\d{2}-\d{2}T[^<]+<\/lastmod>/g)).toHaveLength(paths.length);
   for (const path of paths) {

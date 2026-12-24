@@ -42,7 +42,7 @@ for (const [width, minimum] of [[1440, 1300], [1920, 1300]] as const) {
 test('top menu is visible on a phone', async ({ page, ui: { site } }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await site.goto('/');
-  for (const title of ['Blog', 'Guides', 'Projects', 'Services']) {
+  for (const title of ['Blog', 'Paths', 'Projects', 'Services']) {
     await expect(site.menuLink(title)).toBeInViewport({ ratio: 1 });
   }
 });

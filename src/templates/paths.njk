@@ -1,0 +1,17 @@
+---
+title: Learning paths
+description: Posts about one topic, in the order to read them.
+permalink: /paths/index.html
+---
+<p>{{ description }}</p>
+<div class="card-grid">
+  {%- for path in collections.paths %}
+  <a href="/paths/{{ path.slug }}/" class="card-link">
+    <article>
+      <h2>{{ path.title }}</h2>
+      <p>{{ path.description }}</p>
+      <small>{{ path.steps.length }} posts</small>
+    </article>
+  </a>
+  {%- endfor %}
+</div>

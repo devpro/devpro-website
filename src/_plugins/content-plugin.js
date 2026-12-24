@@ -35,15 +35,4 @@ export default function contentPlugin(eleventyConfig, markdownParser) {
     // fixes the language, so that the order does not follow the settings of the machine
     return [...tagsSet].sort((a, b) => a.localeCompare(b, 'en'));
   });
-
-  eleventyConfig.addCollection("guidesByCategory", function (collectionApi) {
-    const guides = collectionApi.getFilteredByGlob("src/guides/*.md");
-    const map = {};
-    guides.forEach(guide => {
-      const category = guide.data.category || "Uncategorized";
-      if (!map[category]) map[category] = [];
-      map[category].push(guide);
-    });
-    return map;
-  });
 };
