@@ -16,7 +16,7 @@ jobs:
       contents: read
       pages: write
       id-token: write
-    uses: devpro/github-workflow-parts/.github/workflows/reusable-pages-deployment.yml@cab5721c896a7929bb84381a391df161e70facc9
+    uses: devpro/github-workflow-parts/.github/workflows/reusable-pages-deployment.yml@f8c861d22ddc50a6e3775a596e9cd245d794b65d
     with:
       # proves the site owns the key the index job submits the pages with
       build-command: |
@@ -39,7 +39,7 @@ jobs:
     permissions: {}
     steps:
       - name: Submit the pages of the sitemap
-        uses: devpro/github-workflow-parts/actions/indexnow/submit@cab5721c896a7929bb84381a391df161e70facc9
+        uses: devpro/github-workflow-parts/actions/indexnow/submit@f8c861d22ddc50a6e3775a596e9cd245d794b65d
         with:
           key: ${{ secrets.INDEXNOW_KEY }}
           sitemap-url: https://devpro.fr/sitemap.xml

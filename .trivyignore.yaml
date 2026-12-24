@@ -1,0 +1,4 @@
+# accepts the licenses that the scan would refuse, because each one was reviewed
+licenses:
+  - id: OFL-1.1
+    statement: The SIL Open Font License allows a website to serve the Montserrat and JetBrains Mono fonts, with the license text next to each font
