@@ -21,7 +21,9 @@ I have seen two main solutions based on Markdown files:
 I made a video (in French) where I talk quickly about the topic:
 
 <div class="frame-container">
-  <iframe src="https://www.youtube.com/embed/zLfu6uIdEN0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <iframe src="https://www.youtube.com/embed/zLfu6uIdEN0" title="YouTube video player" frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
 </div>
 
 Here are the source code of two examples:

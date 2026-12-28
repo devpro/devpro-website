@@ -64,7 +64,9 @@ You need to be administrator of the virtual machine (VM).
     - Use `Ubuntu 18.04`
     - Rename to zip file, extract and move to `C:\Agent`
   - Open a command window, go to `C:\Agent\PSTools` and execute `psexec -i -u "nt authority\network service" cmd.exe`
-    - In the new window go to `C:\Agent\CanonicalGroupLimited.Ubuntu18.04onWindows_1804.2018.XXX.YYY` and execute `ubuntu1804.exe` (see [Windows Server Installation Guide](https://docs.microsoft.com/en-us/windows/wsl/install-on-server) and [Manually download Windows Subsystem for Linux distro packages](https://docs.microsoft.com/en-us/windows/wsl/install-manual))
+    - In the new window go to `C:\Agent\CanonicalGroupLimited.Ubuntu18.04onWindows_1804.2018.XXX.YYY` and execute `ubuntu1804.exe`
+    (see [Windows Server Installation Guide](https://docs.microsoft.com/en-us/windows/wsl/install-on-server)
+    and [Manually download Windows Subsystem for Linux distro packages](https://docs.microsoft.com/en-us/windows/wsl/install-manual))
     - Execute bash
       - (Optional) Install [MongoDB](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-ubuntu/)
 

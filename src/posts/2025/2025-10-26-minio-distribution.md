@@ -25,13 +25,16 @@ The [open-source project](https://github.com/minio/minio), licensed under GNU AG
 
 ## Recent change
 
-MinIO's decision, first mentioned in [GitHub issue #21647](https://github.com/minio/minio/issues/21647#issuecomment-3418675115), means no more pre-built Docker images or binaries from official repositories, impacting users relying on automated updates.
+MinIO's decision, first mentioned in [GitHub issue #21647](https://github.com/minio/minio/issues/21647#issuecomment-3418675115),
+means no more pre-built Docker images or binaries from official repositories, impacting users relying on automated updates.
 
-The announcement coincided with a critical security release (`RELEASE.2025-10-15T17-29-55Z`) fixing **CVE-2025-62506** (CVSS 8.1: Privilege escalation via session policy bypass), leaving legacy images vulnerable.
+The announcement coincided with a critical security release (`RELEASE.2025-10-15T17-29-55Z`) fixing **CVE-2025-62506** (CVSS 8.1: Privilege escalation via session policy bypass),
+leaving legacy images vulnerable.
 
 ## The challenge
 
-The latest official MinIO image is outdated, harboring CVE-2025-62506, where restricted accounts can spawn unrestricted ones, risking unauthorized data access. Customers get binaries through AIStor, but the community must build manually.
+The latest official MinIO image is outdated, harboring CVE-2025-62506, where restricted accounts can spawn unrestricted ones, risking unauthorized data access.
+Customers get binaries through AIStor, but the community must build manually.
 
 ![Docker Hub Search for MinIO](../images/dockerhub-minio-20251026.png)
 
@@ -55,9 +58,11 @@ Image                                                                           
 
 > **Why avoid `:latest` in Enterprises/Production?**  
 >
-> The `:latest` tag is a significant red flag for production environments because it points to the most recent image build, which may include untested updates, breaking changes, or unpatched vulnerabilities during rollout.
+> The `:latest` tag is a significant red flag for production environments because it points to the most recent image build,
+> which may include untested updates, breaking changes, or unpatched vulnerabilities during rollout.
 >
-> Without version pinning, automatic updates risk downtime, data corruption, or security gaps, violating enterprise SLAs, compliance requirements (e.g., ISO 27001, PCI DSS), and best practices for reproducible deployments.
+> Without version pinning, automatic updates risk downtime, data corruption, or security gaps, violating enterprise SLAs, compliance requirements (e.g., ISO 27001, PCI DSS),
+> and best practices for reproducible deployments.
 >
 > Specific tags are essential for controlled, auditable updates.
 
@@ -94,11 +99,14 @@ Based on S3 compatibility, you may consider:
 
 The decision depend heavily on the context:
 
-- For **community** or **non-production** use, Chainguard offers the easiest security solution, but it should not be used in production due to the complexity of managing an environment with the `:latest` version. Building your own image is also an option.
-- For **enterprises** or **production** environments, consider enterprise offerings, which may provide additional valuable features, such as vulnerability review, certifications, compliance, container hardening and Helm Charts.
+- For **community** or **non-production** use, Chainguard offers the easiest security solution,
+  but it should not be used in production due to the complexity of managing an environment with the `:latest` version. Building your own image is also an option.
+- For **enterprises** or **production** environments, consider enterprise offerings, which may provide additional valuable features,
+  such as vulnerability review, certifications, compliance, container hardening and Helm Charts.
 - For **architects**, consider replacing MinIO with an alternative component, reinforcing the importance of avoiding vendor lock-in when designing systems.
 
-This may also present an interesting opportunity to evaluate how your organization manages its supply chain, assesses its container security posture, and addresses the risks of relying directly on open-source artifacts.
+This may also present an interesting opportunity to evaluate how your organization manages its supply chain, assesses its container security posture,
+and addresses the risks of relying directly on open-source artifacts.
 There is real value in paying for services from secured application providers.
 
 <section class="expert-cta">
@@ -142,6 +150,7 @@ trivy image alpine/minio:latest-release
 ## References
 
 [^1]: [Tracxn - MinIO's Funding Rounds](https://tracxn.com/d/companies/minio/__Srk8fHV452zPtlVbyBjR7418hkgzEa_bU0LJUHGk8IU/funding-and-investors).
-[^2]: Chainguard published a post on the same topic just a few hours after my post: [Secure and Free MinIO Chainguard Containers](https://www.chainguard.dev/unchained/secure-and-free-minio-chainguard-containers)
+[^2]: Chainguard published a post on the same topic just a few hours after my post:
+      [Secure and Free MinIO Chainguard Containers](https://www.chainguard.dev/unchained/secure-and-free-minio-chainguard-containers)
 [^3]: RapidFort confirmed MinIO availability across all image flavors, even if not listed on their website.
 [^4]: [Netlas - Post about CVE-2025-62506](https://x.com/Netlas_io/status/1980236823491137733).
