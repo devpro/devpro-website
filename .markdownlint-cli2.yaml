@@ -4,6 +4,6 @@ ignores:
 config:
   default: true
   MD013:
-    line_length: 350
+    line_length: 240
   MD033: false
   MD046: false
