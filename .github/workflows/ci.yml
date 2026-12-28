@@ -20,18 +20,18 @@ permissions:
 jobs:
   markup-lint:
     name: Markup
-    uses: devpro/github-workflow-parts/.github/workflows/reusable-markup-lint.yml@f8c861d22ddc50a6e3775a596e9cd245d794b65d
+    uses: devpro/github-workflow-parts/.github/workflows/reusable-markup-lint.yml@1aff051c0cb2a678cd2e05146f1cf38aca084f5d
 
   code-build:
     name: "Code > Build"
-    uses: devpro/github-workflow-parts/.github/workflows/reusable-pages-deployment.yml@f8c861d22ddc50a6e3775a596e9cd245d794b65d
+    uses: devpro/github-workflow-parts/.github/workflows/reusable-pages-deployment.yml@1aff051c0cb2a678cd2e05146f1cf38aca084f5d
     with:
       deploy: false
       site-path: _site
 
   build-test:
     name: Build & Test
-    uses: devpro/github-workflow-parts/.github/workflows/reusable-node-quality.yml@f8c861d22ddc50a6e3775a596e9cd245d794b65d
+    uses: devpro/github-workflow-parts/.github/workflows/reusable-node-quality.yml@1aff051c0cb2a678cd2e05146f1cf38aca084f5d
     with:
       custom-tests: npm run test:e2e
       job-name: Build & Test
