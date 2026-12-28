@@ -20,21 +20,22 @@ permissions:
 jobs:
   markup-lint:
     name: Markup
-    uses: devpro/github-workflow-parts/.github/workflows/reusable-markup-lint.yml@cab5721c896a7929bb84381a391df161e70facc9
+    uses: devpro/github-workflow-parts/.github/workflows/reusable-markup-lint.yml@1aff051c0cb2a678cd2e05146f1cf38aca084f5d
 
   code-build:
     name: "Code > Build"
-    uses: devpro/github-workflow-parts/.github/workflows/reusable-pages-deployment.yml@cab5721c896a7929bb84381a391df161e70facc9
+    uses: devpro/github-workflow-parts/.github/workflows/reusable-pages-deployment.yml@1aff051c0cb2a678cd2e05146f1cf38aca084f5d
     with:
       deploy: false
       site-path: _site
 
   build-test:
     name: Build & Test
-    uses: devpro/github-workflow-parts/.github/workflows/reusable-node-quality.yml@cab5721c896a7929bb84381a391df161e70facc9
+    uses: devpro/github-workflow-parts/.github/workflows/reusable-node-quality.yml@1aff051c0cb2a678cd2e05146f1cf38aca084f5d
     with:
       custom-tests: npm run test:e2e
       job-name: Build & Test
+      license-scan: true
       sonar-enabled: true
       sonar-host-url: ${{ vars.SONAR_HOST_URL || 'https://sonarcloud.io' }}
       sonar-organization: ${{ vars.SONAR_ORG }}

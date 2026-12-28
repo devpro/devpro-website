@@ -1013,6 +1013,36 @@ article {
   font-size: 0.9rem;
 }
 
+.path-steps li {
+  margin-bottom: 1rem;
+}
+
+.path-steps li p {
+  margin: 0;
+}
+
+/* stacks the links, because Pico CSS puts the content of a nav on one line */
+.path-nav {
+  display: block;
+  margin-top: 2rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.path-nav p {
+  margin: 0;
+}
+
+.path-nav p + p {
+  margin-top: 0.5rem;
+}
+
+.card-grid article h2 {
+  margin-top: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

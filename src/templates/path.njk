@@ -1,0 +1,21 @@
+---
+pagination:
+  data: collections.paths
+  size: 1
+  alias: path
+  addAllPagesToCollections: true
+permalink: /paths/{{ path.slug }}/index.html
+section:
+  title: "Learning paths"
+  url: "/paths"
+includeInSearch: true
+---
+<p>{{ path.description }}</p>
+<ol class="path-steps">
+  {%- for step in path.steps %}
+  <li>
+    <a href="{{ step.post.url }}">{{ step.post.data.title }}</a>
+    <p>{{ step.why }}</p>
+  </li>
+  {%- endfor %}
+</ol>

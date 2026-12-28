@@ -15,4 +15,17 @@ layout: base
   </p>
 </div>
 
+{%- set pathSteps = collections.paths | pathSteps(page.url) %}
 {{ content | safe }}
+
+{%- for step in pathSteps %}
+<nav class="path-nav" aria-label="Learning path: {{ step.path.title }}" data-pagefind-ignore>
+  <p>Part {{ step.position }} of {{ step.path.steps.length }} in <a href="/paths/{{ step.path.slug }}/">{{ step.path.title }}</a></p>
+  {%- if step.previous %}
+  <p><a href="{{ step.previous.url }}" rel="prev">Previous: {{ step.previous.data.title }}</a></p>
+  {%- endif %}
+  {%- if step.next %}
+  <p><a href="{{ step.next.url }}" rel="next">Next: {{ step.next.data.title }}</a></p>
+  {%- endif %}
+</nav>
+{%- endfor %}

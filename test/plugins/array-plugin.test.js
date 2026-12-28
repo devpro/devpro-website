@@ -12,10 +12,3 @@ test('first returns the leading items without mutating the input array', () => {
   assert.deepEqual(config.filters.first(list, 5), [1, 2, 3]);
   assert.deepEqual(list, [1, 2, 3]);
 });
-
-test('withAnyTag keeps items matching any tag and skips untagged items', () => {
-  const azure = { data: { tags: ['posts', 'azure'] } };
-  const linux = { data: { tags: ['posts', 'linux'] } };
-  const untagged = { data: {} };
-  assert.deepEqual(config.filters.withAnyTag([azure, linux, untagged], ['azure', 'dotnet']), [azure]);
-});

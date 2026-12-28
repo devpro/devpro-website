@@ -25,7 +25,9 @@ I have seen many times the same bits of pipeline code (YAML) copied in many repo
 I did a video (in French) to present it from scratch:
 
 <div class="frame-container">
-  <iframe src="https://www.youtube.com/embed/GCBMuRHzbL4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <iframe src="https://www.youtube.com/embed/GCBMuRHzbL4" title="YouTube video player" frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
 </div>
 
 Have a try, it's free to start with!

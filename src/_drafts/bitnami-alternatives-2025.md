@@ -17,7 +17,8 @@ Please share any feedback by creating an [Issue](https://github.com/devpro/tech-
 These were freely available on Docker Hub and as OCI artifacts, making them a staple for Kubernetes deployments.
 
 However, effective August 28, 2025 (with public catalog deletion postponed to September 29, 2025, after community feedback),
-[Bitnami announced major changes](https://news.broadcom.com/app-dev/broadcom-introduces-bitnami-secure-images-for-production-ready-containerized-applications) ([bitnami/charts #35164](https://github.com/bitnami/charts/issues/35164)) under the "Bitnami Secure Images" initiative:
+[Bitnami announced major changes](https://news.broadcom.com/app-dev/broadcom-introduces-bitnami-secure-images-for-production-ready-containerized-applications)
+([bitnami/charts #35164](https://github.com/bitnami/charts/issues/35164)) under the "Bitnami Secure Images" initiative:
 
 - **Free tier limitations**: Only a curated subset of hardened images (under `docker.io/bitnamisecure`) remains freely available, limited to the latest tag for development use.
 No versioned tags, no updates for legacy images
@@ -205,7 +206,8 @@ Cons:
 
 Related blog post:
 
-- [Bitnami Goes Behind Paywall: RapidFort's Curated Near-Zero CVE Images Offer Superior Alternative](https://www.rapidfort.com/blog/bitnami-goes-behind-paywall-rapidforts-curated-near-zero-cve-images-offer-superior-alternative) - September 5, 2025
+- [Bitnami Goes Behind Paywall: RapidFort's Curated Near-Zero CVE Images Offer Superior Alternative](https://www.rapidfort.com/blog/bitnami-goes-behind-paywall-rapidforts-curated-near-zero-cve-images-offer-superior-alternative) -
+  September 5, 2025
 
 ### Red Hat
 
