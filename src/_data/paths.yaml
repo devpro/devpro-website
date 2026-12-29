@@ -2,7 +2,9 @@
 # accepts a post before its publishing day, so the description and the introduction present the topic, and never the posts
 - title: Secure containers and dependencies
   slug: secure-containers-and-dependencies
-  description: A modern application is mostly made of code written by other people. Knowing where this code comes from, and keeping it under control, is a large part of its security.
+  description: >-
+    A modern application is mostly made of code written by other people.
+    Knowing where this code comes from, and keeping it under control, is a large part of its security.
   introduction:
     - >
       A container image holds much more than an application.
@@ -38,7 +40,9 @@
 
 - title: Kubernetes on Azure
   slug: kubernetes-on-azure
-  description: Azure Kubernetes Service (AKS) is the managed Kubernetes of Microsoft. It is one of the simplest ways to run containers in the cloud without operating a full cluster.
+  description: >-
+    Azure Kubernetes Service (AKS) is the managed Kubernetes of Microsoft.
+    It is one of the simplest ways to run containers in the cloud without operating a full cluster.
   introduction:
     - >
       Kubernetes runs containers on a group of machines: it decides where each one goes, restarts those that crash, and connects them to each other.
@@ -134,7 +138,9 @@
 
 - title: Kubernetes pitfalls
   slug: kubernetes-pitfalls
-  description: Kubernetes has become the standard way to run containers in production. It is powerful, but it is also complex, and it takes time to understand how it really behaves.
+  description: >-
+    Kubernetes has become the standard way to run containers in production.
+    It is powerful, but it is also complex, and it takes time to understand how it really behaves.
   introduction:
     - >
       Kubernetes restarts containers that crash and replaces pods that disappear.
