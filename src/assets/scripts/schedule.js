@@ -13,7 +13,10 @@ document.querySelectorAll('[data-limit]').forEach((list) => {
 
 document.querySelectorAll('[data-scheduled]').forEach((element) => {
   const published = element.dataset.scheduled.split(' ').filter(isPublished).length;
-  element.textContent = Number(element.textContent) + published;
+  const count = Number(element.textContent) + published;
+  element.textContent = count;
+  const plural = element.parentElement.querySelector('[data-plural]');
+  if (plural) plural.hidden = count === 1;
 });
 
 // adds the tag here instead of in the HTML, because a static tag would stay after the publishing day

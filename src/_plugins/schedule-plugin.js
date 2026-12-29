@@ -30,6 +30,8 @@ export default function schedulePlugin(eleventyConfig) {
     return days.length > 0 ? `<span data-scheduled="${days.join(' ')}">${count}</span>` : String(count);
   });
 
+  eleventyConfig.addFilter('hasOnePublished', posts => posts.filter(post => !scheduledDay(post.date)).length === 1);
+
   // serves the feed, because a feed reader does not run scripts
   eleventyConfig.addCollection('publishedPosts', collectionApi => {
     return collectionApi.getFilteredByTag('posts').filter(post => !scheduledDay(post.date));

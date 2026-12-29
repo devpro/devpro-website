@@ -103,7 +103,9 @@ To change the day of a post, rename its file.
 
 `src/_data/paths.yaml` lists the paths, with their posts in reading order.
 A post is named by its file name without the date, and an unknown name stops the build.
-A scheduled post joins its path on its publishing day, and a path appears when two of its posts are published.
+A post is added to its path when it is written, even weeks before its publishing day.
+It stays hidden in the path until that day, and a path appears when its first post is published.
+The description and the introduction present the general topic and never the posts, so that they stay correct when the list changes.
 
 ## Unit tests
 

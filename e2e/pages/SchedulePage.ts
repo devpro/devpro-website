@@ -31,6 +31,20 @@ export class SchedulePage extends SitePage {
     return posts.reverse();
   }
 
+  // reads every post of a path, with an empty day for the posts that the build found published
+  async pathSteps(path: string): Promise<ScheduledPost[]> {
+    await this.goto(path);
+    return this.page.locator('.path-steps > li').evaluateAll((steps) => steps.map((step) => ({
+      day: step.getAttribute('data-publish') ?? '',
+      title: step.querySelector('a')?.textContent ?? '',
+      url: step.querySelector('a')?.getAttribute('href') ?? '',
+    })));
+  }
+
+  visiblePathLinks(): Locator {
+    return this.page.locator('.path-steps > li').filter({ visible: true }).getByRole('link');
+  }
+
   link(url: string): Locator {
     return this.page.getByRole('main').locator(`a[href="${url}"]`).filter({ visible: true });
   }

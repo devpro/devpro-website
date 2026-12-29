@@ -19,7 +19,8 @@ layout: base
 {{ content | safe }}
 
 {%- for step in pathSteps %}
-<nav class="path-nav" aria-label="Learning path: {{ step.path.title }}" data-pagefind-ignore{{ step.path.published | publishAttributes | safe }}>
+{%- if step.path.followed %}
+<nav class="path-nav" aria-label="Learning path: {{ step.path.title }}" data-pagefind-ignore{{ step.path.followed | publishAttributes | safe }}>
   <p>Part {{ step.position | publishedCount | safe }} of {{ step.path.steps | publishedCount | safe }} in <a href="/paths/{{ step.path.slug }}/">{{ step.path.title }}</a></p>
   <div data-limit="1">
     {%- for previous in step.previous | firstPublished(1) %}
@@ -32,4 +33,5 @@ layout: base
     {%- endfor %}
   </div>
 </nav>
+{%- endif %}
 {%- endfor %}

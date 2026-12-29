@@ -10,12 +10,15 @@ section:
   url: "/paths"
 includeInSearch: true
 ---
-<p>{{ path.description }}</p>
+{%- for paragraph in path.introduction %}
+<p>{{ paragraph | trim | toHtml | safe }}</p>
+{%- endfor %}
+<h2>The posts</h2>
 <ol class="path-steps">
   {%- for step in path.steps %}
   <li{{ step.date | publishAttributes | safe }}{% if step.date | scheduledDay %} data-pagefind-ignore{% endif %}>
     <a href="{{ step.post.url }}">{{ step.post.data.title }}</a>
-    <p>{{ step.why }}</p>
+    <p>{{ step.why | trim | toHtml | safe }}</p>
   </li>
   {%- endfor %}
 </ol>

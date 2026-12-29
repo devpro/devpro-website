@@ -1,16 +1,16 @@
 ---
 title: Learning paths
-description: Posts about one topic, in the order to read them.
+description: Each learning path introduces a Cloud Native or DevOps subject and lists the blog posts to read about it.
 permalink: /paths/index.html
 ---
-<p>{{ description }}</p>
+<p>Some subjects do not fit in a single post. Each path introduces one of them, then suggests an order to read what the blog has about it.</p>
 <div class="card-grid">
   {%- for path in collections.paths %}
   <a href="/paths/{{ path.slug }}/" class="card-link"{{ path.published | publishAttributes | safe }}>
     <article>
       <h2>{{ path.title }}</h2>
       <p>{{ path.description }}</p>
-      <small>{{ path.steps | publishedCount | safe }} posts</small>
+      <small>{{ path.steps | publishedCount | safe }} post<span data-plural{% if path.steps | hasOnePublished %} hidden{% endif %}>s</span></small>
     </article>
   </a>
   {%- endfor %}

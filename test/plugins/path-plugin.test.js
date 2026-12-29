@@ -30,16 +30,32 @@ test('a path keeps its own order and takes the date of its newest post', () => {
   assert.deepEqual(path.updated, lockin.date);
 });
 
-test('a path is published with its second post, and a scheduled post does not change its date', () => {
+test('a path is published with its first post, and a scheduled post does not change its date', () => {
   const later = post('nuget-unlist', '2999-01-01');
   const [path] = pathsOf(['nuget-unlist', 'secured-images-lockin', 'minio-distribution'], [minio, lockin, later]);
   assert.equal(path.steps.length, 3);
-  assert.deepEqual(path.published, lockin.date);
+  assert.deepEqual(path.published, minio.date);
+  assert.deepEqual(path.followed, lockin.date);
   assert.deepEqual(path.updated, lockin.date);
 });
 
-test('a path with one post does not exist', () => {
-  assert.deepEqual(pathsOf(['secured-images-lockin', 'minio-distribution'], [minio]), []);
+test('a path accepts posts that are all in the future', () => {
+  const first = post('minio-distribution', '2999-01-01');
+  const second = post('secured-images-lockin', '2999-01-02');
+  const [path] = pathsOf(['secured-images-lockin', 'minio-distribution'], [first, second]);
+  assert.equal(path.steps.length, 2);
+  assert.deepEqual(path.published, first.date);
+  assert.deepEqual(path.updated, first.date);
+});
+
+test('a path with one post exists, and has nothing to follow', () => {
+  const [path] = pathsOf(['minio-distribution'], [minio]);
+  assert.deepEqual(path.published, minio.date);
+  assert.equal(path.followed, undefined);
+});
+
+test('a path without a post does not exist', () => {
+  assert.deepEqual(pathsOf([], [minio]), []);
 });
 
 test('a path with an unknown post stops the build', () => {

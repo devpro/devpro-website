@@ -20,10 +20,10 @@ export default function pathPlugin(eleventyConfig) {
         if (unknown.length > 0) throw new Error(`Path "${path.title}" has unknown posts: ${unknown.join(', ')}`);
         const steps = path.posts.filter(({ name }) => posts.has(name)).map(({ name, why }) => ({ post: posts.get(name), why, date: posts.get(name).date }));
         const dates = steps.map(step => step.date).sort((a, b) => a - b);
-        // publishes a path with its second post, because there is nothing to follow before
-        const published = dates[1];
+        // shows the links between the posts from the second one, because there is nothing to follow before
+        const [published, followed] = dates;
         const updated = dates.findLast(date => date <= published || !scheduledDay(date));
-        return { ...path, steps, published, updated };
+        return { ...path, steps, published, followed, updated };
       })
       .filter(path => path.published);
   });
