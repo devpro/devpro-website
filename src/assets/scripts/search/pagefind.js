@@ -1,7 +1,7 @@
 // wraps Pagefind, because its interface has no option to leave out the scheduled posts
-import * as pagefind from '/pagefind/pagefind.js';
+import * as pagefind from '../../pagefind/pagefind.js';
 
-export * from '/pagefind/pagefind.js';
+export * from '../../pagefind/pagefind.js';
 
 export async function search(term, options) {
   const { publish = {} } = await pagefind.filters();

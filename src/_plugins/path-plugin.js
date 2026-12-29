@@ -22,7 +22,7 @@ export default function pathPlugin(eleventyConfig) {
         const dates = steps.map(step => step.date).sort((a, b) => a - b);
         // publishes a path with its second post, because there is nothing to follow before
         const published = dates[1];
-        const updated = dates.filter(date => date <= published || !scheduledDay(date)).at(-1);
+        const updated = dates.findLast(date => date <= published || !scheduledDay(date));
         return { ...path, steps, published, updated };
       })
       .filter(path => path.published);
