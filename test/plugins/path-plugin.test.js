@@ -30,13 +30,32 @@ test('a path keeps its own order and takes the date of its newest post', () => {
   assert.deepEqual(path.updated, lockin.date);
 });
 
-test('a path leaves out the posts that are not published yet', () => {
-  const [path] = pathsOf(['secured-images-lockin', 'nuget-unlist', 'minio-distribution'], [minio, lockin]);
-  assert.equal(path.steps.length, 2);
+test('a path is published with its first post, and a scheduled post does not change its date', () => {
+  const later = post('nuget-unlist', '2999-01-01');
+  const [path] = pathsOf(['nuget-unlist', 'secured-images-lockin', 'minio-distribution'], [minio, lockin, later]);
+  assert.equal(path.steps.length, 3);
+  assert.deepEqual(path.published, minio.date);
+  assert.deepEqual(path.followed, lockin.date);
+  assert.deepEqual(path.updated, lockin.date);
 });
 
-test('a path is hidden until it has two published posts', () => {
-  assert.deepEqual(pathsOf(['secured-images-lockin', 'minio-distribution'], [minio]), []);
+test('a path accepts posts that are all in the future', () => {
+  const first = post('minio-distribution', '2999-01-01');
+  const second = post('secured-images-lockin', '2999-01-02');
+  const [path] = pathsOf(['secured-images-lockin', 'minio-distribution'], [first, second]);
+  assert.equal(path.steps.length, 2);
+  assert.deepEqual(path.published, first.date);
+  assert.deepEqual(path.updated, first.date);
+});
+
+test('a path with one post exists, and has nothing to follow', () => {
+  const [path] = pathsOf(['minio-distribution'], [minio]);
+  assert.deepEqual(path.published, minio.date);
+  assert.equal(path.followed, undefined);
+});
+
+test('a path without a post does not exist', () => {
+  assert.deepEqual(pathsOf([], [minio]), []);
 });
 
 test('a path with an unknown post stops the build', () => {
@@ -47,10 +66,11 @@ test('pathSteps gives the position of a post and its neighbors', () => {
   const paths = pathsOf(['secured-images-lockin', 'minio-distribution', 'nuget-unlist'], [minio, lockin, nuget]);
   const [middle] = config.filters.pathSteps(paths, minio.url);
   assert.equal(middle.path, paths[0]);
-  assert.equal(middle.position, 2);
-  assert.equal(middle.previous.url, lockin.url);
-  assert.equal(middle.next.url, nuget.url);
+  assert.equal(middle.position.length, 2);
+  assert.deepEqual(middle.previous.map(step => step.post.url), [lockin.url]);
+  assert.deepEqual(middle.next.map(step => step.post.url), [nuget.url]);
   const [first] = config.filters.pathSteps(paths, lockin.url);
-  assert.equal(first.previous, undefined);
+  assert.deepEqual(first.previous, []);
+  assert.deepEqual(first.next.map(step => step.post.url), [minio.url, nuget.url]);
   assert.deepEqual(config.filters.pathSteps(paths, '/about/'), []);
 });

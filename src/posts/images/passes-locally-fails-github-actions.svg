@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="Montserrat, sans-serif">
+<rect width="1200" height="630" fill="#0a1524"/>
+<text x="60" y="88" fill="#f3f7fb" font-size="50" font-weight="750" letter-spacing="-0.8">The tests pass locally</text>
+<text x="60" y="148" fill="#f3f7fb" font-size="50" font-weight="750" letter-spacing="-0.8">and fail on GitHub Actions</text>
+<text x="280" y="222" fill="#a9bacd" font-size="26">Workstation</text>
+<text x="545" y="222" fill="#a9bacd" font-size="26">Runner</text>
+<text x="790" y="222" fill="#a9bacd" font-size="26">Local check</text>
+<path d="M 60 250 L 1140 250" stroke="#3a506c" stroke-width="2"/>
+<text x="60" y="309" fill="#f3f7fb" font-size="26" font-weight="700">Processors</text>
+<text x="280" y="309" fill="#f3f7fb" font-size="26">many</text>
+<text x="545" y="309" fill="#f3f7fb" font-size="26">few</text>
+<text x="790" y="309" fill="#f3f7fb" font-size="24" font-family="JetBrains Mono, monospace" style="font-variant-ligatures: none">taskset -c 0-1</text>
+<path d="M 60 350 L 1140 350" stroke="#3a506c" stroke-width="2"/>
+<text x="60" y="409" fill="#f3f7fb" font-size="26" font-weight="700">Docker cache</text>
+<text x="280" y="409" fill="#f3f7fb" font-size="26">full</text>
+<text x="545" y="409" fill="#f3f7fb" font-size="26">empty</text>
+<text x="790" y="409" fill="#f3f7fb" font-size="24" font-family="JetBrains Mono, monospace" style="font-variant-ligatures: none">docker build --no-cache</text>
+<path d="M 60 450 L 1140 450" stroke="#3a506c" stroke-width="2"/>
+<text x="60" y="509" fill="#f3f7fb" font-size="26" font-weight="700">Files</text>
+<text x="280" y="509" fill="#f3f7fb" font-size="26">.env, old build</text>
+<text x="545" y="509" fill="#f3f7fb" font-size="26">Git only</text>
+<text x="790" y="509" fill="#f3f7fb" font-size="24" font-family="JetBrains Mono, monospace" style="font-variant-ligatures: none">git archive HEAD</text>
+<text x="60" y="600" fill="#a9bacd" font-size="25">Three differences to reproduce locally</text>
+<text x="1140" y="600" fill="#f3f7fb" font-size="26" text-anchor="end" font-weight="700">devpro.fr</text>
+</svg>

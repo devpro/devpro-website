@@ -1,6 +1,8 @@
 ---
 title: "A vulnerability scanner can miss malicious npm packages"
 tags: [security, open-source, how-to]
+image: ../images/malicious-npm-packages-scanner.png
+imageAlt: Of four malicious npm releases, Trivy finds only debug 4.4.2, and the OSV database finds all four.
 ---
 A clean vulnerability report does not mean that no package is malicious.
 A small test with four known malicious releases shows the gap, and a free database fills it.

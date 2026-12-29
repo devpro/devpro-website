@@ -1,6 +1,8 @@
 ---
 title: "Thousands of pod restarts and no error: MicroK8s and Docker on the same machine"
 tags: [kubernetes, container, troubleshooting]
+image: ../images/microk8s-docker-pod-restarts.png
+imageAlt: The docker network create command adds an address to the machine, MicroK8s creates a new certificate, and all the pods restart.
 ---
 On a machine that runs both MicroK8s and Docker, a new Docker network can restart every pod of the cluster, and nothing in the pods explains it.
 

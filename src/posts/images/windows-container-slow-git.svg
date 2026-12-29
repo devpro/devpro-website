@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="Montserrat, sans-serif">
+<rect width="1200" height="630" fill="#0a1524"/>
+<text x="60" y="88" fill="#f3f7fb" font-size="50" font-weight="750" letter-spacing="-0.8">One variable makes Git start</text>
+<text x="60" y="148" fill="#f3f7fb" font-size="50" font-weight="750" letter-spacing="-0.8">15 times faster in a container</text>
+<text x="60" y="244" fill="#f3f7fb" font-size="26" font-family="JetBrains Mono, monospace" style="font-variant-ligatures: none">no variable</text>
+<path d="M 350 215 h 626 q 4 0 4 4 v 32 q 0 4 -4 4 h -626 z" fill="#6cb6ff"/>
+<text x="996" y="245" fill="#f3f7fb" font-size="28" font-weight="700">654 ms</text>
+<text x="60" y="330" fill="#f3f7fb" font-size="26" font-family="JetBrains Mono, monospace" style="font-variant-ligatures: none">LANG=en_US.UTF-8</text>
+<path d="M 350 301 h 588.4311926605504 q 4 0 4 4 v 32 q 0 4 -4 4 h -588.4311926605504 z" fill="#6cb6ff"/>
+<text x="958.4311926605504" y="331" fill="#f3f7fb" font-size="28" font-weight="700">615 ms</text>
+<text x="60" y="416" fill="#f3f7fb" font-size="26" font-family="JetBrains Mono, monospace" style="font-variant-ligatures: none">LC_ALL=C.UTF-8</text>
+<path d="M 350 387 h 135.6788990825688 q 4 0 4 4 v 32 q 0 4 -4 4 h -135.6788990825688 z" fill="#6cb6ff"/>
+<text x="505.6788990825688" y="417" fill="#f3f7fb" font-size="28" font-weight="700">145 ms</text>
+<text x="60" y="502" fill="#f3f7fb" font-size="26" font-family="JetBrains Mono, monospace" style="font-variant-ligatures: none">LC_ALL=C</text>
+<path d="M 350 473 h 37.42201834862385 q 4 0 4 4 v 32 q 0 4 -4 4 h -37.42201834862385 z" fill="#8fd6a4"/>
+<text x="407.42201834862385" y="503" fill="#f3f7fb" font-size="28" font-weight="700">43 ms</text>
+<path d="M 350 200 L 350 529" stroke="#3a506c" stroke-width="2"/>
+<text x="60" y="600" fill="#a9bacd" font-size="25">Time to start git in a Windows container</text>
+<text x="1140" y="600" fill="#f3f7fb" font-size="26" text-anchor="end" font-weight="700">devpro.fr</text>
+</svg>

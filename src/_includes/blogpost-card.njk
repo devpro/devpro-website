@@ -1,4 +1,4 @@
-<a href="{{ post.url }}" class="card-link">
+<a href="{{ post.url }}" class="card-link"{{ post.date | publishAttributes | safe }}>
   <article>
     <time datetime="{{ post.date | htmlDateString }}">{{ post.date | readableDate }}</time>
     <h3>{{ post.data.title }}</h3>

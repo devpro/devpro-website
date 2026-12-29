@@ -561,6 +561,14 @@ article {
   color: inherit;
 }
 
+.post-image {
+  display: block;
+  /* keeps the picture and the first lines of the post on a laptop screen */
+  width: min(100%, 48rem);
+  height: auto;
+  margin-bottom: 2rem;
+}
+
 .tag {
   display: inline-block;
   margin: 0.5rem 0.25rem 0 0;

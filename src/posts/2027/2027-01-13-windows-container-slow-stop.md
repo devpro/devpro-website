@@ -1,6 +1,8 @@
 ---
 title: "Why a Windows container takes two minutes to stop"
 tags: [windows, container, troubleshooting]
+image: ../images/windows-container-slow-stop.png
+imageAlt: 'Time to remove a Windows container: about one second in most cases, and 121 seconds after a detached process.'
 ---
 The work in the container is done in seconds, but `docker rm -f` takes two minutes.
 The cause can be a background process that ended a long time ago.

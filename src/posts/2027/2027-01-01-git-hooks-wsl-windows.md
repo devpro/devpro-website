@@ -1,6 +1,8 @@
 ---
 title: "Git hooks that work from both WSL and Git for Windows"
 tags: [git, windows, linux, how-to]
+image: ../images/git-hooks-wsl-windows.png
+imageAlt: Git in WSL and Git for Windows run the same pre-push hook, which calls a Linux tool directly or through wsl.exe.
 ---
 A Git hook written in WSL can fail when a Windows application runs it.
 Three details make the same hook work on both sides.

@@ -17,9 +17,9 @@ layout: base
 <div class="grid home-lists">
   <div>
     <h2>Recent blog posts</h2>
-    <div>
-      {%- for post in collections.posts | reverse | first(3) %}
-      <div class="entry">
+    <div data-limit="3">
+      {%- for post in collections.posts | reverse | firstPublished(3) %}
+      <div class="entry"{{ post.date | publishAttributes | safe }}>
         <div>
           <small><time datetime="{{ post.date | htmlDateString }}">{{ post.date | readableDate }}</time></small>
         </div>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="Montserrat, sans-serif">
+<defs>
+<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8fd6a4"/></marker>
+<marker id="amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ffb077"/></marker>
+</defs>
+<rect width="1200" height="630" fill="#0a1524"/>
+<text x="60" y="88" fill="#f3f7fb" font-size="50" font-weight="750" letter-spacing="-0.8">Node.js hangs in a microVM,</text>
+<text x="60" y="148" fill="#f3f7fb" font-size="50" font-weight="750" letter-spacing="-0.8">before its first line of code</text>
+<rect x="60" y="200" width="220" height="110" rx="12" fill="#162a44" stroke="#8fd6a4" stroke-width="3"/>
+<text x="170" y="249" fill="#f3f7fb" font-size="28" text-anchor="middle" font-weight="700">Linux</text>
+<text x="170" y="285" fill="#a9bacd" font-size="24" text-anchor="middle">boots in 1 s</text>
+<path d="M 284 255 L 334 255" fill="none" stroke="#8fd6a4" stroke-width="4" marker-end="url(#green)"/>
+<rect x="340" y="200" width="230" height="110" rx="12" fill="#162a44" stroke="#3a506c" stroke-width="3"/>
+<text x="455" y="249" fill="#f3f7fb" font-size="28" text-anchor="middle" font-weight="700">Node.js</text>
+<text x="455" y="285" fill="#a9bacd" font-size="24" text-anchor="middle" font-family="JetBrains Mono, monospace" style="font-variant-ligatures: none">getrandom()</text>
+<path d="M 574 255 L 624 255" fill="none" stroke="#ffb077" stroke-width="4" marker-end="url(#amber)"/>
+<rect x="630" y="200" width="240" height="110" rx="12" fill="#162a44" stroke="#ffb077" stroke-width="3"/>
+<text x="750" y="249" fill="#f3f7fb" font-size="28" text-anchor="middle" font-weight="700">Kernel</text>
+<text x="750" y="285" fill="#a9bacd" font-size="24" text-anchor="middle">no entropy, waits</text>
+<path d="M 874 255 L 914 255" stroke="#a9bacd" stroke-width="4" stroke-dasharray="10 8"/>
+<rect x="920" y="200" width="220" height="110" rx="12" fill="none" stroke="#3a506c" stroke-width="3" stroke-dasharray="10 8"/>
+<text x="1030" y="249" fill="#a9bacd" font-size="28" text-anchor="middle" font-weight="700">JavaScript</text>
+<text x="1030" y="285" fill="#a9bacd" font-size="24" text-anchor="middle">never starts</text>
+<path d="M 540 425 L 690 317" fill="none" stroke="#8fd6a4" stroke-width="4" marker-end="url(#green)"/>
+<path d="M 960 425 L 810 317" fill="none" stroke="#8fd6a4" stroke-width="4" marker-end="url(#green)"/>
+<rect x="380" y="430" width="320" height="110" rx="12" fill="#162a44" stroke="#8fd6a4" stroke-width="3"/>
+<text x="540" y="479" fill="#f3f7fb" font-size="28" text-anchor="middle" font-weight="700">CPU</text>
+<text x="540" y="515" fill="#a9bacd" font-size="24" text-anchor="middle">random instruction</text>
+<rect x="800" y="430" width="320" height="110" rx="12" fill="#162a44" stroke="#8fd6a4" stroke-width="3"/>
+<text x="960" y="479" fill="#f3f7fb" font-size="28" text-anchor="middle" font-weight="700">Host</text>
+<text x="960" y="515" fill="#a9bacd" font-size="24" text-anchor="middle">virtio-rng device</text>
+<text x="60" y="475" fill="#f3f7fb" font-size="26">Two sources</text>
+<text x="60" y="511" fill="#f3f7fb" font-size="26">fix the wait</text>
+<text x="1140" y="600" fill="#f3f7fb" font-size="26" text-anchor="end" font-weight="700">devpro.fr</text>
+</svg>

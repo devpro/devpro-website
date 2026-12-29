@@ -1,6 +1,8 @@
 ---
 title: "Node.js hangs at startup in a microVM, with no output"
 tags: [linux, virtualization, troubleshooting]
+image: ../images/nodejs-hangs-microvm-entropy.png
+imageAlt: Node.js calls getrandom at startup and waits for a kernel without entropy. The CPU or a virtio-rng device of the host can provide it.
 ---
 In a small virtual machine, a Node.js program can wait forever before its first line of code, because the kernel has no random numbers to give.
 

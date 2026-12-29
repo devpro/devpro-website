@@ -1,11 +1,12 @@
 import { test as base, expect, type Page } from '@playwright/test';
-import { BlogPage, HomePage, SearchPage, SitePage } from './pages/index.ts';
+import { BlogPage, HomePage, SchedulePage, SearchPage, SitePage } from './pages/index.ts';
 
 export function pagesOf(page: Page) {
   return {
     site: new SitePage(page),
     home: new HomePage(page),
     blog: new BlogPage(page),
+    schedule: new SchedulePage(page),
     search: new SearchPage(page),
   };
 }

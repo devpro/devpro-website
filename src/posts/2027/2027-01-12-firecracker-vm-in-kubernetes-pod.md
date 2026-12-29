@@ -1,6 +1,8 @@
 ---
 title: "Run a Firecracker virtual machine inside a Kubernetes pod"
 tags: [kubernetes, virtualization, network]
+image: ../images/firecracker-vm-in-kubernetes-pod.png
+imageAlt: In a pod, eth0, a bridge and tap0 connect the cluster network to a Firecracker virtual machine that has the IP address of the pod.
 ---
 A Firecracker virtual machine can run in an ordinary pod and use the address of this pod, so that Services and network policies work with no change.
 

@@ -27,6 +27,11 @@ tasks:
     cmds:
       - npm start
 
+  images:
+    desc: Render the SVG pictures of the posts to PNG (pass -- <name> for one picture)
+    cmds:
+      - node scripts/render-post-images.js {{.CLI_ARGS}}
+
   test:unit:
     desc: Run unit tests for the Eleventy plugins
     cmds:

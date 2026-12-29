@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="Montserrat, sans-serif">
+<rect width="1200" height="630" fill="#0a1524"/>
+<text x="60" y="88" fill="#f3f7fb" font-size="50" font-weight="750" letter-spacing="-0.8">Three WSL surprises for people</text>
+<text x="60" y="148" fill="#f3f7fb" font-size="50" font-weight="750" letter-spacing="-0.8">who write developer tools</text>
+<rect x="60" y="200" width="346" height="345" rx="12" fill="#162a44" stroke="#3a506c" stroke-width="3"/>
+<text x="86" y="282" fill="#f3f7fb" font-size="52" font-weight="700">0 events</text>
+<text x="86" y="335" fill="#f3f7fb" font-size="26">when Windows</text>
+<text x="86" y="371" fill="#f3f7fb" font-size="26">changes a file</text>
+<path d="M 86 415 L 380 415" stroke="#3a506c" stroke-width="2"/>
+<text x="86" y="458" fill="#a9bacd" font-size="24">The fix</text>
+<text x="86" y="502" fill="#f3f7fb" font-size="25" font-weight="700">Polling on /mnt/c</text>
+<rect x="427" y="200" width="346" height="345" rx="12" fill="#162a44" stroke="#3a506c" stroke-width="3"/>
+<text x="453" y="282" fill="#f3f7fb" font-size="52" font-weight="700">3 min 40 s</text>
+<text x="453" y="335" fill="#f3f7fb" font-size="26">to scan a project</text>
+<text x="453" y="371" fill="#f3f7fb" font-size="26">on a Windows drive</text>
+<path d="M 453 415 L 747 415" stroke="#3a506c" stroke-width="2"/>
+<text x="453" y="458" fill="#a9bacd" font-size="24">The fix</text>
+<text x="453" y="502" fill="#f3f7fb" font-size="25" font-weight="700">git ls-files</text>
+<rect x="794" y="200" width="346" height="345" rx="12" fill="#162a44" stroke="#3a506c" stroke-width="3"/>
+<text x="820" y="282" fill="#f3f7fb" font-size="52" font-weight="700">26 times</text>
+<text x="820" y="335" fill="#f3f7fb" font-size="26">in three days, the</text>
+<text x="820" y="371" fill="#f3f7fb" font-size="26">clock went back</text>
+<path d="M 820 415 L 1114 415" stroke="#3a506c" stroke-width="2"/>
+<text x="820" y="458" fill="#a9bacd" font-size="24">The fix</text>
+<text x="820" y="502" fill="#f3f7fb" font-size="25" font-weight="700">A monotonic clock</text>
+<text x="1140" y="600" fill="#f3f7fb" font-size="26" text-anchor="end" font-weight="700">devpro.fr</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="Montserrat, sans-serif">
+<defs>
+<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8fd6a4"/></marker>
+</defs>
+<rect width="1200" height="630" fill="#0a1524"/>
+<text x="60" y="88" fill="#f3f7fb" font-size="50" font-weight="750" letter-spacing="-0.8">Attach signed test results</text>
+<text x="60" y="148" fill="#f3f7fb" font-size="50" font-weight="750" letter-spacing="-0.8">to a commit, with the same SHA</text>
+<path d="M 60 280 L 520 280" stroke="#6cb6ff" stroke-width="5"/>
+<circle cx="150" cy="280" r="30" fill="#162a44" stroke="#6cb6ff" stroke-width="5"/>
+<circle cx="335" cy="280" r="30" fill="#162a44" stroke="#6cb6ff" stroke-width="5"/>
+<circle cx="520" cy="280" r="30" fill="#162a44" stroke="#6cb6ff" stroke-width="5"/>
+<text x="520" y="350" fill="#f3f7fb" font-size="28" text-anchor="middle" font-family="JetBrains Mono, monospace" style="font-variant-ligatures: none">999d0d4</text>
+<text x="520" y="386" fill="#a9bacd" font-size="24" text-anchor="middle">SHA unchanged</text>
+<path d="M 680 280 L 556 280" fill="none" stroke="#8fd6a4" stroke-width="4" marker-end="url(#green)" stroke-dasharray="10 8"/>
+<rect x="685" y="205" width="455" height="275" rx="12" fill="#162a44" stroke="#8fd6a4" stroke-width="3"/>
+<text x="715" y="256" fill="#f3f7fb" font-size="25" font-family="JetBrains Mono, monospace" style="font-variant-ligatures: none">{ "commit": "999d0d4...",</text>
+<text xml:space="preserve" x="715" y="296" fill="#f3f7fb" font-size="25" font-family="JetBrains Mono, monospace" style="font-variant-ligatures: none">  "tests": "passed" }</text>
+<path d="M 715 330 L 1110 330" stroke="#3a506c" stroke-width="2"/>
+<circle cx="734" cy="375" r="18" fill="#8fd6a4"/>
+<path d="M 726 375 l 6 7 l 11 -13" fill="none" stroke="#0a1524" stroke-width="4"/>
+<text x="768" y="384" fill="#f3f7fb" font-size="26" font-weight="700">SSH signature</text>
+<text x="715" y="440" fill="#a9bacd" font-size="24" font-family="JetBrains Mono, monospace" style="font-variant-ligatures: none">refs/notes/test-results</text>
+<text x="60" y="480" fill="#f3f7fb" font-size="26">The note is beside the commit,</text>
+<text x="60" y="518" fill="#f3f7fb" font-size="26">and never inside it.</text>
+<text x="60" y="600" fill="#a9bacd" font-size="25">Git notes and an SSH key, no extra tool</text>
+<text x="1140" y="600" fill="#f3f7fb" font-size="26" text-anchor="end" font-weight="700">devpro.fr</text>
+</svg>

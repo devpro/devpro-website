@@ -1,78 +1,198 @@
 # orders the posts of each path by hand, and names a post by its file name without the date
+# accepts a post before its publishing day, so the description and the introduction present the topic, and never the posts
 - title: Secure containers and dependencies
   slug: secure-containers-and-dependencies
-  description: Choose what goes into an application, from the base image to the npm packages, and protect the place where it is built.
+  description: >-
+    A modern application is mostly made of code written by other people.
+    Knowing where this code comes from, and keeping it under control, is a large part of its security.
+  introduction:
+    - >
+      A container image holds much more than an application.
+      Below the code of the team, there is a Linux distribution, a runtime such as Node.js or .NET, and often hundreds of packages written by strangers.
+    - >
+      This is called the software supply chain.
+      It saves a huge amount of work, but it also means that a problem in a single package or image can reach thousands of applications at once.
+    - >
+      Nobody can review all this code.
+      What a team can do is choose its sources with care, depend on fewer of them, and limit the damage when one goes bad.
+      This includes the CI machine that builds the image, because it often holds the credentials to publish and deploy everything else.
   posts:
     - name: secured-images-lockin
-      why: Start with the base image, and what a vendor-specific distribution really costs.
+      why: >
+        Several vendors sell minimal images with almost no known vulnerabilities, each built on their own Linux distribution.
+        This post compares them with community Linux on support, security, skills and the cost of leaving.
     - name: minio-distribution
-      why: See a real case, when a popular project stops the publication of its images.
+      why: >
+        In October 2025, MinIO stopped publishing its free container images, while the last one had a serious vulnerability.
+        This post explains the change and compares the images and products that can replace it.
     - name: docker-socket-ci
-      why: Protect the machine that builds the images.
+      why: >
+        Many CI jobs mount the Docker socket to build images, which gives every script of the job root access to the host.
+        This post compares the alternatives and shows how to run a rootless Docker daemon for each job.
     - name: malicious-npm-packages-scanner
-      why: Look at the packages inside the image, and at what a vulnerability scanner does not see.
+      why: >
+        A vulnerability scanner looks for known defects, not for packages written to steal data or credentials.
+        In this test, Trivy missed three malicious npm releases out of four, and the free OSV database found them all.
     - name: nodejs-sqlite-scrypt-native-addons
-      why: Reduce the number of dependencies, with an example in Node.js.
+      why: >
+        Node.js 24 includes SQLite and the `scrypt` password hash, so an application can work without `better-sqlite3` and `bcrypt`.
+        This post covers the migration, with the differences that can corrupt data or block existing passwords.
 
 - title: Kubernetes on Azure
   slug: kubernetes-on-azure
-  description: Install a management platform on Azure Kubernetes Service (AKS), expose applications, and repair a cluster that does not start.
+  description: >-
+    Azure Kubernetes Service (AKS) is the managed Kubernetes of Microsoft.
+    It is one of the simplest ways to run containers in the cloud without operating a full cluster.
+  introduction:
+    - >
+      Kubernetes runs containers on a group of machines: it decides where each one goes, restarts those that crash, and connects them to each other.
+      It is also a lot of work to operate, because the control plane, the part that makes these decisions, has to be installed, secured, upgraded and backed up.
+    - >
+      Azure Kubernetes Service (AKS) is the managed version from Microsoft.
+      Azure runs the control plane, and the applications run on nodes, which are ordinary Azure virtual machines with a size and a number to choose.
+      The cluster also knows how to ask Azure for what it needs, such as a disk for a database or a load balancer with a public IP address.
+    - >
+      This makes AKS a good way to start with Kubernetes.
+      The team can spend its time on the applications, but it still has to learn how a cluster works and to maintain what it installs on it.
   posts:
     - name: rancher-aks
-      why: Create a cluster and install Rancher to manage it.
+      why: >
+        Rancher is an open-source web interface to manage Kubernetes clusters.
+        This post creates an AKS cluster with the Azure CLI, then installs an ingress controller, HTTPS certificates and Rancher.
     - name: ngrok-aks
-      why: Expose an application of the cluster with ngrok.
+      why: >
+        ngrok gives an application a public HTTPS address, without a load balancer or a certificate to manage.
+        This post installs its ingress controller on AKS and uses it to publish a small web application, then Rancher.
     - name: aks-invalid-client-secret
-      why: Repair a cluster that fails to start with an invalid client secret.
+      why: >
+        An AKS cluster can use an application secret to access Azure, and it no longer starts when this secret has expired.
+        This post shows the error, the command that updates the secret, and where to look in the Azure portal.
 
 - title: CI you can trust
   slug: ci-you-can-trust
-  description: Find why a pipeline fails without a reason, or passes when it should not, and make its result reliable.
+  description: Continuous integration builds and tests every change automatically. It helps a team to move fast, as long as everybody can rely on its results.
+  introduction:
+    - >
+      Continuous integration (CI) builds and tests every change on a separate machine, before the change is merged.
+      It only helps if the team can rely on the result: a green run means that the change works, and a red run means that something is broken.
+    - >
+      When tests fail at random, people get used to starting them again without reading the logs, and a real bug can go unnoticed.
+      A check that always passes is worse, because it gives confidence without testing anything.
+    - >
+      A reliable pipeline needs the same care as the application itself.
+      Each failure deserves an explanation, even when the second run is green, and a test is only useful if it can fail.
   posts:
     - name: passes-locally-fails-github-actions
-      why: Learn the differences between a local machine and a CI runner.
+      why: >
+        A CI runner differs from a workstation in its number of processors, its empty Docker cache and its tool versions.
+        This post goes through these differences and shows how to reproduce most of them locally.
     - name: bash-grep-q-pipefail
-      why: Correct the scripts, where a check can fail because it found the text.
+      why: >
+        With `set -o pipefail`, a check that uses `grep -q` can fail even though the text was found.
+        This post explains why it depends on the size of the output, and how to write the check correctly.
     - name: flaky-browser-tests-docker-network
-      why: Remove a random network error from the browser tests.
+      why: >
+        Chromium drops its connections when a network interface changes, and Docker changes one each time a container starts or stops.
+        This post shows how this makes Playwright tests fail with `ERR_NETWORK_CHANGED`, and how to isolate them.
     - name: docker-rm-anonymous-volumes
-      why: Keep the disk of the runner clean after the tests.
+      why: >
+        `docker rm -f` removes a container but keeps its anonymous volumes, even when the container was started with `--rm`.
+        On a CI machine, these volumes slowly fill the disk. This post shows how to remove them and avoid new ones.
     - name: arm64-qemu-function-not-implemented
-      why: Run the images of another processor without a surprise.
+      why: >
+        Docker uses the QEMU emulator to run ARM images on an x64 machine.
+        An old version of QEMU does not know some recent system calls, and commands such as `tar` then fail. This post shows how to find the cause and fix it.
     - name: signed-test-results-git-notes
-      why: Attach the proof of the tests to the commit.
+      why: >
+        Git notes attach information to a commit without changing its SHA.
+        This post uses them with an SSH key to store signed test results, and explains what such a signature proves and what it does not.
 
 - title: Windows containers
   slug: windows-containers
-  description: Run CI jobs in Windows containers, and solve the performance problems that Linux containers do not have.
+  description: Containers are not only for Linux. Windows containers bring the same way of working to the applications that need Windows to build and run.
+  introduction:
+    - >
+      Most containers run Linux, but many companies still maintain applications that only build and run on Windows, often with .NET Framework.
+      Windows containers give these applications the same workflow: a Dockerfile, an image, and a clean environment for each CI job.
+    - >
+      The Docker commands are the same, but the images are much larger: Windows Server Core takes several gigabytes.
+      There are also two isolation modes.
+      With process isolation, the container shares the kernel of its host, so their Windows versions have to match.
+      With Hyper-V isolation, each container runs in a small virtual machine, which accepts more versions but needs more memory.
+    - >
+      Windows containers are less common than Linux ones, so there is also less documentation and experience to rely on.
+      It helps to understand how they work before using them in a pipeline.
   posts:
     - name: gitlab-windows-server
-      why: Set up GitLab pipelines on Windows Server.
+      why: >
+        This post builds a complete GitLab pipeline for a .NET Framework application.
+        It covers the installation of the runner on Windows Server, the code checks and the creation of the container image.
     - name: windows-container-slow-git
-      why: Make Git fast again in the container.
+      why: >
+        After a Windows update, Git needed 600 ms to start in a container, and the tests that call it became almost three times slower.
+        This post shows how the cause was found, and how setting `LC_ALL=C` fixes it.
     - name: windows-container-slow-stop
-      why: Find the process that keeps a container from stopping.
+      why: >
+        A Windows container can take two minutes to stop when a process was started detached in it, even if this process has ended.
+        This post shows the measurements and two ways to avoid the wait.
 
 - title: Kubernetes pitfalls
   slug: kubernetes-pitfalls
-  description: Avoid the errors that Kubernetes does not show, in the tests, on the local cluster and in the code that calls its API.
+  description: >-
+    Kubernetes has become the standard way to run containers in production.
+    It is powerful, but it is also complex, and it takes time to understand how it really behaves.
+  introduction:
+    - >
+      Kubernetes restarts containers that crash and replaces pods that disappear.
+      This keeps applications available, but it can also hide a problem for weeks, because everything seems to work.
+    - >
+      Local clusters add another difficulty.
+      MicroK8s, k3d and kind run the same Kubernetes as production, but each has its own default settings for permissions, networking and certificates.
+      A test can pass on a local cluster and the application can still fail in production.
+    - >
+      Learning how Kubernetes works behind the scenes takes time, but it makes these situations much easier to understand and to fix.
   posts:
     - name: kubernetes-rbac-tests-prove-nothing
-      why: Check that a test of permissions can really fail.
+      why: >
+        Some local clusters, such as MicroK8s by default, accept every request, so a permission test always passes on them.
+        This post shows how to detect such a cluster, and how to test that a forbidden action is really refused.
     - name: microk8s-docker-pod-restarts
-      why: Explain the restarts of a local cluster that shares its machine with Docker.
+      why: >
+        MicroK8s restarts the whole cluster when the network addresses of its machine change, and every new Docker network changes them.
+        This post shows how to confirm this cause, and how to stop the restarts.
     - name: not-found-is-not-unknown
-      why: Write a cleanup job that does not delete a working resource.
+      why: >
+        When the Kubernetes API does not answer, some code concludes that the resource does not exist.
+        This post shows how a cleanup job can then delete resources still in use, and how to handle the third answer, "unknown".
 
 - title: Develop on Windows with WSL
   slug: develop-on-windows-with-wsl
-  description: Work every day with Linux tools on a Windows machine, without the usual problems of disk, Git and network.
+  description: Windows Subsystem for Linux (WSL) runs a full Linux environment directly on Windows. It lets developers use the tools of both systems on the same machine.
+  introduction:
+    - >
+      Windows Subsystem for Linux (WSL) runs a real Linux distribution inside Windows.
+      For a developer with a Windows laptop, it means Bash, Docker and the same tools as on the servers, right next to Outlook and Teams.
+    - >
+      Behind the scenes, WSL 2 is a lightweight virtual machine.
+      It has its own Linux kernel, and its disk is a single file on the Windows drive.
+      The two sides can still reach each other: Windows files are in `/mnt/c`, and Bash can start Windows programs.
+    - >
+      WSL is now part of the daily work of many developers.
+      Knowing how the two systems work together makes it more comfortable to use, and helps to understand what happens when something does not work as expected.
   posts:
     - name: wsl-disk-image-space
-      why: Get the disk space back, and keep it under control.
+      why: >
+        The WSL disk file grows with each build and image pull, and it keeps its size when files are deleted.
+        This post gives the steps to clean up Docker, shrink the file and get the space back in Windows.
     - name: git-hooks-wsl-windows
-      why: Use the same Git hooks from Linux and from Windows.
+      why: >
+        When a repository is used from WSL and from a Windows Git client, both run the same hooks, but not with the same tools and paths.
+        This post shows how to write a hook that works on both sides.
     - name: wsl2-kubectl-logs-certificate
-      why: Repair a local Kubernetes cluster after a network change.
+      why: >
+        When the IP address of the machine changes, `kubectl logs` and `kubectl exec` can fail on a local MicroK8s cluster, because its certificate has the old address.
+        This post explains the error and how to renew the certificate.
     - name: wsl-surprises-tool-authors
-      why: Go further, with three behaviors to know before writing a tool for WSL.
+      why: >
+        This post is for people who write tools that also run on WSL.
+        It covers file changes that are not detected on Windows drives, slow access to these drives, and a clock that can go back after hibernation.

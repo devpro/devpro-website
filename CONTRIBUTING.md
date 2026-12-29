@@ -69,6 +69,8 @@ The website uses:
 │   ├── pages/                    → page objects
 │   ├── tests/                    → Playwright specs
 │   └── playwright.config.ts
+├── scripts/
+│   └── render-post-images.js     → SVG pictures to PNG
 ├── eleventy.config.js            → main file for Eleventy
 └── Taskfile.yml                  → commands
 ```
@@ -93,17 +95,47 @@ task start
 ## Scheduled posts
 
 The date in the file name of a post is its publishing date, in UTC.
-A build skips a post until that day, and the `Deploy` workflow builds the site every morning.
+The build includes every post, and `schedule.js` shows each one in the browser on its day, without a new build.
+The feed and the sitemap have no script, so the nightly run of `deploy.yml` adds a post to them on its day.
 `task start` also shows the scheduled posts.
 
 To change the day of a post, rename its file.
-GitHub disables the daily run after 60 days without activity in the repository.
+
+## Post pictures
+
+Social networks show the picture of a post beside its link, and the post shows it under its title.
+Its source is `src/posts/images/<name>.svg`, 1200 by 630 pixels, with the name of the post without the date.
+The PNG is committed too, because social networks refuse SVG and the build machine does not have the fonts.
+Render it after each change of the SVG:
+
+```bash
+task images -- <name>
+```
+
+Two lines in the front matter of the post add the picture and describe it:
+
+```yaml
+image: ../images/<name>.png
+imageAlt: <description>
+```
+
+A new picture starts from the SVG of another post, and follows these rules:
+
+- The hook is on two lines of about 30 characters, and gives the main fact of the post.
+- The diagram explains one idea, and its form comes from the subject: a flow, a table, bars, a timeline or nested boxes.
+- Each number, name and command comes from the post.
+- The text is at least 22 pixels high, because a phone shows the picture at a third of its size.
+- Red is the problem, amber is the cause or the point to watch, green is what works, and blue is neutral.
+- A color never carries the meaning alone: a label or an icon says it too.
+- The rendered PNG is looked at before the commit, because a text can leave its box.
 
 ## Learning paths
 
 `src/_data/paths.yaml` lists the paths, with their posts in reading order.
 A post is named by its file name without the date, and an unknown name stops the build.
-A scheduled post joins its path on its publishing day, and a path appears when two of its posts are published.
+A post is added to its path when it is written, even weeks before its publishing day.
+It stays hidden in the path until that day, and a path appears when its first post is published.
+The description and the introduction present the general topic and never the posts, so that they stay correct when the list changes.
 
 ## Unit tests
 

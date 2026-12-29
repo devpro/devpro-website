@@ -4,9 +4,9 @@ on:
   push:
     branches:
       - main
-  # publishes the posts whose date has come, away from the start of the hour, when GitHub delays the runs the most
   schedule:
-    - cron: "7 6 * * *"
+    # runs every night, so that a scheduled post joins the feed and the sitemap on its day
+    - cron: "30 2 * * *"
   workflow_dispatch: {}
 
 permissions:

@@ -1,6 +1,8 @@
 ---
 title: "kubectl logs fails on WSL2 after a network change"
 tags: [kubernetes, windows, troubleshooting]
+image: ../images/wsl2-kubectl-logs-certificate.png
+imageAlt: The kubectl get command needs only the API server. The kubectl logs command also needs the kubelet, whose certificate has the old address.
 ---
 On WSL2, `kubectl get` can work when `kubectl logs` and `kubectl exec` fail with a certificate error: the machine has a new address, and the certificate of the kubelet does not know it.
 

@@ -6,13 +6,14 @@ permalink: /blog/index.html
 <h2>Posts by year</h2>
 <div class="year-buttons">
   {% for year in collections.postYears %}
-  <a href="/blog/{{ year }}/" role="button" class="outline">{{ year }}</a>
+  {%- set yearPosts = collections.posts | filterByYear(year) %}
+  <a href="/blog/{{ year }}/" role="button" class="outline"{{ yearPosts[0].date | publishAttributes | safe }}>{{ year }}</a>
   {% endfor %}
 </div>
 
 <h2>Most recent posts</h2>
-<div class="card-grid">
-{%- for post in collections.posts | reverse | first(10) %}
+<div class="card-grid" data-limit="10">
+{%- for post in collections.posts | reverse | firstPublished(10) %}
 {% include "blogpost-card.njk" %}
 {%- endfor %}
 </div>

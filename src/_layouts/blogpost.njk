@@ -15,17 +15,27 @@ layout: base
   </p>
 </div>
 
+{%- if imageAlt %}
+<img class="post-image" src="{{ image }}" alt="{{ imageAlt }}" loading="eager">
+{%- endif %}
+
 {%- set pathSteps = collections.paths | pathSteps(page.url) %}
 {{ content | safe }}
 
 {%- for step in pathSteps %}
-<nav class="path-nav" aria-label="Learning path: {{ step.path.title }}" data-pagefind-ignore>
-  <p>Part {{ step.position }} of {{ step.path.steps.length }} in <a href="/paths/{{ step.path.slug }}/">{{ step.path.title }}</a></p>
-  {%- if step.previous %}
-  <p><a href="{{ step.previous.url }}" rel="prev">Previous: {{ step.previous.data.title }}</a></p>
-  {%- endif %}
-  {%- if step.next %}
-  <p><a href="{{ step.next.url }}" rel="next">Next: {{ step.next.data.title }}</a></p>
-  {%- endif %}
+{%- if step.path.followed %}
+<nav class="path-nav" aria-label="Learning path: {{ step.path.title }}" data-pagefind-ignore{{ step.path.followed | publishAttributes | safe }}>
+  <p>Part {{ step.position | publishedCount | safe }} of {{ step.path.steps | publishedCount | safe }} in <a href="/paths/{{ step.path.slug }}/">{{ step.path.title }}</a></p>
+  <div data-limit="1">
+    {%- for previous in step.previous | firstPublished(1) %}
+    <p{{ previous.date | publishAttributes | safe }}><a href="{{ previous.post.url }}" rel="prev">Previous: {{ previous.post.data.title }}</a></p>
+    {%- endfor %}
+  </div>
+  <div data-limit="1">
+    {%- for next in step.next | firstPublished(1) %}
+    <p{{ next.date | publishAttributes | safe }}><a href="{{ next.post.url }}" rel="next">Next: {{ next.post.data.title }}</a></p>
+    {%- endfor %}
+  </div>
 </nav>
+{%- endif %}
 {%- endfor %}

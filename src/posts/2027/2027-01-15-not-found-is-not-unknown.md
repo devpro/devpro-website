@@ -1,6 +1,8 @@
 ---
 title: "Not found is not the same as could not check"
 tags: [kubernetes, automation, testing]
+image: ../images/not-found-is-not-unknown.png
+imageAlt: 'Three answers to "does the pod exist?": keep it when it is found, delete after a 404, and check again after any other error.'
 ---
 A cleanup job that treats every error as "the resource does not exist" can delete resources that work perfectly.
 

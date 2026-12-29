@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="Montserrat, sans-serif">
+<rect width="1200" height="630" fill="#0a1524"/>
+<text x="60" y="88" fill="#f3f7fb" font-size="50" font-weight="750" letter-spacing="-0.8">A container starts, and</text>
+<text x="60" y="148" fill="#f3f7fb" font-size="50" font-weight="750" letter-spacing="-0.8">a browser test fails</text>
+<text x="60" y="264" fill="#f3f7fb" font-size="26" font-weight="700">Docker</text>
+<path d="M 250 255 L 1140 255" stroke="#3a506c" stroke-width="2"/>
+<rect x="640" y="215" width="330" height="80" rx="12" fill="#162a44" stroke="#ffb077" stroke-width="3"/>
+<text x="805" y="264" fill="#f3f7fb" font-size="26" text-anchor="middle">container</text>
+<path d="M 640 295 L 640 425" stroke="#ffb077" stroke-width="4" stroke-dasharray="10 8"/>
+<text x="664" y="352" fill="#f3f7fb" font-size="26">a new network interface</text>
+<text x="60" y="454" fill="#f3f7fb" font-size="26" font-weight="700">Chromium</text>
+<path d="M 250 445 L 1140 445" stroke="#3a506c" stroke-width="2"/>
+<circle cx="320" cy="445" r="18" fill="#8fd6a4"/>
+<path d="M 312 445 l 6 7 l 11 -13" fill="none" stroke="#0a1524" stroke-width="4"/>
+<circle cx="425" cy="445" r="18" fill="#8fd6a4"/>
+<path d="M 417 445 l 6 7 l 11 -13" fill="none" stroke="#0a1524" stroke-width="4"/>
+<circle cx="530" cy="445" r="18" fill="#8fd6a4"/>
+<path d="M 522 445 l 6 7 l 11 -13" fill="none" stroke="#0a1524" stroke-width="4"/>
+<circle cx="640" cy="445" r="18" fill="#ff8a9a"/>
+<path d="M 633 438 l 14 14 M 647 438 l -14 14" fill="none" stroke="#0a1524" stroke-width="4"/>
+<circle cx="770" cy="445" r="18" fill="#8fd6a4"/>
+<path d="M 762 445 l 6 7 l 11 -13" fill="none" stroke="#0a1524" stroke-width="4"/>
+<circle cx="875" cy="445" r="18" fill="#8fd6a4"/>
+<path d="M 867 445 l 6 7 l 11 -13" fill="none" stroke="#0a1524" stroke-width="4"/>
+<circle cx="1080" cy="445" r="18" fill="#8fd6a4"/>
+<path d="M 1072 445 l 6 7 l 11 -13" fill="none" stroke="#0a1524" stroke-width="4"/>
+<text x="640" y="515" fill="#f3f7fb" font-size="30" text-anchor="middle" font-family="JetBrains Mono, monospace" style="font-variant-ligatures: none">net::ERR_NETWORK_CHANGED</text>
+<text x="60" y="600" fill="#a9bacd" font-size="25">The fix: a separate Docker network for the tests</text>
+<text x="1140" y="600" fill="#f3f7fb" font-size="26" text-anchor="end" font-weight="700">devpro.fr</text>
+</svg>
