@@ -11,7 +11,8 @@ Linux or WSL2, Docker and `bash`.
 - **The machine is left as it was found, apart from the intended changes.**
   What a check creates, a container, a process, a worktree, a scratch file, is removed whether it passes or fails.
 - Linters are never run by an agent, and never imitated by hand: no `markdownlint`, no `yamllint`, no rewrapping a paragraph so a tool is quieter.
-  The pipeline runs them, and the owner decides about every finding.
+  The pipeline runs them.
+  An agent fixes every finding that its own change adds, warnings included, and the owner decides about the others.
   Test commands are not linters.
 - `neatmd` is a formatter, not a linter.
   If installed, as the npm package or in `~/repos/neatmd` (`node ~/repos/neatmd/bin/cli.js`), it runs with `--check` on every changed Markdown file,
