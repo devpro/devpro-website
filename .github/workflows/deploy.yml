@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+  schedule:
+    # runs after midnight UTC, so that a scheduled post joins the feed and the sitemap on its day
+    - cron: "17 0 * * *"
   workflow_dispatch: {}
 
 permissions:
