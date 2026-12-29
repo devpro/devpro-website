@@ -1,3 +1,4 @@
+{%- set publishDay = (path.published or page.date) | scheduledDay -%}
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 
@@ -31,7 +32,7 @@
   <link rel="stylesheet" href="/pagefind/pagefind-ui.css">
 </head>
 
-<body>
+<body{% if publishDay %} data-page-publish="{{ publishDay }}"{% endif %}>
   <header class="site-header">
     <nav class="container">
       <a href="/" class="brand">{{ website.siteName }}</a>
@@ -97,7 +98,7 @@
       </ol>
     </nav>
     {%- endif %}
-    <div{% if includeInSearch %} data-pagefind-body{% endif %}>
+    <div{% if includeInSearch %} data-pagefind-body{% if publishDay %} data-pagefind-filter="publish:{{ publishDay }}"{% endif %}{% endif %}>
       {%- if page.url != "/" %}
       <h1>{{ title }}</h1>
       {%- endif %}
@@ -116,6 +117,7 @@
       </ul>
     </nav>
   </footer>
+  <script src="/scripts/schedule.js" defer></script>
   <script src="/scripts/copy-button.js" defer></script>
   {%- if process.environment == "production" %}
   <script data-goatcounter="https://devprofr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

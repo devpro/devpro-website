@@ -6,7 +6,7 @@ export default function websiteFeedPlugin(eleventyConfig) {
     type: "atom",
     outputPath: "/feed.xml",
     collection: {
-      name: "posts",
+      name: "publishedPosts",
       limit: 20,
     },
     metadata: {

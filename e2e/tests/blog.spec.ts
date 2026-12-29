@@ -7,6 +7,8 @@ test('blog lists posts by year and opens a post', async ({ page, ui: { home, blo
   await expect(blog.years).toBeVisible();
   await expect(blog.recentPosts).toBeVisible();
 
+  // opens the year first, because newer posts push this one out of the recent list
+  await blog.year(2025).click();
   await blog.post('New DevPro website is live!').click();
   await expect(page).toHaveURL('/new-devpro-website-is-live/');
   await expect(blog.title).toHaveText('New DevPro website is live!');

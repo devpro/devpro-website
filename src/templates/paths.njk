@@ -6,11 +6,11 @@ permalink: /paths/index.html
 <p>{{ description }}</p>
 <div class="card-grid">
   {%- for path in collections.paths %}
-  <a href="/paths/{{ path.slug }}/" class="card-link">
+  <a href="/paths/{{ path.slug }}/" class="card-link"{{ path.published | publishAttributes | safe }}>
     <article>
       <h2>{{ path.title }}</h2>
       <p>{{ path.description }}</p>
-      <small>{{ path.steps.length }} posts</small>
+      <small>{{ path.steps | publishedCount | safe }} posts</small>
     </article>
   </a>
   {%- endfor %}

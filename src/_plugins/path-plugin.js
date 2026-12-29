@@ -1,9 +1,9 @@
 import { readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
+import { scheduledDay } from './schedule-plugin.js';
 
 const postsFolder = join(import.meta.dirname, '../posts');
 
-// reads the names from the files, because the published posts alone cannot tell a scheduled post from a wrong name
 function knownPosts() {
   const files = readdirSync(postsFolder, { recursive: true }).filter(file => file.endsWith('.md'));
   return new Set(files.map(file => basename(file, '.md').replace(/^\d{4}-\d{2}-\d{2}-/, '')));
@@ -18,18 +18,22 @@ export default function pathPlugin(eleventyConfig) {
       .map(path => {
         const unknown = path.posts.filter(({ name }) => !known.has(name)).map(({ name }) => name);
         if (unknown.length > 0) throw new Error(`Path "${path.title}" has unknown posts: ${unknown.join(', ')}`);
-        const steps = path.posts.filter(({ name }) => posts.has(name)).map(({ name, why }) => ({ post: posts.get(name), why }));
-        return { ...path, steps, updated: new Date(Math.max(...steps.map(step => step.post.date))) };
+        const steps = path.posts.filter(({ name }) => posts.has(name)).map(({ name, why }) => ({ post: posts.get(name), why, date: posts.get(name).date }));
+        const dates = steps.map(step => step.date).sort((a, b) => a - b);
+        // publishes a path with its second post, because there is nothing to follow before
+        const published = dates[1];
+        const updated = dates.filter(date => date <= published || !scheduledDay(date)).at(-1);
+        return { ...path, steps, published, updated };
       })
-      // hides a path with one post, because there is nothing to follow yet
-      .filter(path => path.steps.length > 1);
+      .filter(path => path.published);
   });
 
   eleventyConfig.addFilter('pathSteps', (paths, url) => {
     return paths.flatMap(path => {
       const index = path.steps.findIndex(step => step.post.url === url);
       if (index < 0) return [];
-      return [{ path, position: index + 1, previous: path.steps[index - 1]?.post, next: path.steps[index + 1]?.post }];
+      // gives every neighbor from the nearest, because the nearest one can be a scheduled post
+      return [{ path, position: path.steps.slice(0, index + 1), previous: path.steps.slice(0, index).reverse(), next: path.steps.slice(index + 1) }];
     });
   });
 };

@@ -93,11 +93,11 @@ task start
 ## Scheduled posts
 
 The date in the file name of a post is its publishing date, in UTC.
-A build skips a post until that day, and the `Deploy` workflow builds the site every morning.
+The build includes every post, and `schedule.js` shows each one in the browser on its day, without a new build.
+The feed and the sitemap have no script, so a post joins them with the first build after its day.
 `task start` also shows the scheduled posts.
 
 To change the day of a post, rename its file.
-GitHub disables the daily run after 60 days without activity in the repository.
 
 ## Learning paths
 

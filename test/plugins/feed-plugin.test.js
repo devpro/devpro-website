@@ -9,6 +9,6 @@ test('registers the Atom feed for posts with site metadata', () => {
   feedPlugin(config);
   const [{ options }] = config.plugins;
   assert.equal(options.outputPath, '/feed.xml');
-  assert.equal(options.collection.name, 'posts');
+  assert.equal(options.collection.name, 'publishedPosts');
   assert.equal(options.metadata.base, websiteData.baseUrl);
 });
