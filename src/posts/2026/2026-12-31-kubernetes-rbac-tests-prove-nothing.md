@@ -1,6 +1,8 @@
 ---
 title: "Kubernetes RBAC tests that prove nothing"
 tags: [kubernetes, security, testing]
+image: ../images/kubernetes-rbac-tests-prove-nothing.png
+imageAlt: With AlwaysAllow, kubectl auth can-i answers yes to every question. With RBAC, it answers no to an unknown account.
 ---
 A test of Kubernetes permissions can pass on every run and check nothing at all, because some local clusters allow everything by default.
 

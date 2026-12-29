@@ -1,6 +1,8 @@
 ---
 title: "docker rm -f leaves volumes behind, even with --rm"
 tags: [container, storage, automation]
+image: ../images/docker-rm-anonymous-volumes.png
+imageAlt: The docker rm -f command removes the container, but 50 runs of a MongoDB container leave 100 volumes.
 ---
 A script that removes all its containers can still fill the disk, because `docker rm -f` does not remove the anonymous volumes.
 

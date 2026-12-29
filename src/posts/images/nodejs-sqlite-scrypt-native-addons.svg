@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="Montserrat, sans-serif">
+<defs>
+<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8fd6a4"/></marker>
+</defs>
+<rect width="1200" height="630" fill="#0a1524"/>
+<text x="60" y="88" fill="#f3f7fb" font-size="50" font-weight="750" letter-spacing="-0.8">Node.js 24 can replace</text>
+<text x="60" y="148" fill="#f3f7fb" font-size="50" font-weight="750" letter-spacing="-0.8">two native addons</text>
+<text x="60" y="222" fill="#a9bacd" font-size="26">Compiled addon</text>
+<text x="460" y="222" fill="#a9bacd" font-size="26">Built into Node.js</text>
+<text x="850" y="222" fill="#a9bacd" font-size="26">The trap</text>
+<rect x="60" y="245" width="290" height="125" rx="12" fill="#162a44" stroke="#3a506c" stroke-width="3"/>
+<text x="205" y="316.5" fill="#f3f7fb" font-size="28" text-anchor="middle" font-family="JetBrains Mono, monospace" style="font-variant-ligatures: none">better-sqlite3</text>
+<path d="M 354 307 L 454 307" fill="none" stroke="#8fd6a4" stroke-width="4" marker-end="url(#green)"/>
+<rect x="460" y="245" width="320" height="125" rx="12" fill="#162a44" stroke="#8fd6a4" stroke-width="3"/>
+<text x="620" y="301.5" fill="#f3f7fb" font-size="28" text-anchor="middle" font-family="JetBrains Mono, monospace" style="font-variant-ligatures: none">node:sqlite</text>
+<text x="620" y="337.5" fill="#a9bacd" font-size="24" text-anchor="middle">SQLite</text>
+<text x="850" y="300" fill="#f3f7fb" font-size="26">A BLOB is no longer</text>
+<text x="850" y="336" fill="#f3f7fb" font-size="26">a Buffer</text>
+<path d="M 825 250 L 825 365" stroke="#ffb077" stroke-width="5"/>
+<rect x="60" y="415" width="290" height="125" rx="12" fill="#162a44" stroke="#3a506c" stroke-width="3"/>
+<text x="205" y="486.5" fill="#f3f7fb" font-size="28" text-anchor="middle" font-family="JetBrains Mono, monospace" style="font-variant-ligatures: none">bcrypt</text>
+<path d="M 354 477 L 454 477" fill="none" stroke="#8fd6a4" stroke-width="4" marker-end="url(#green)"/>
+<rect x="460" y="415" width="320" height="125" rx="12" fill="#162a44" stroke="#8fd6a4" stroke-width="3"/>
+<text x="620" y="471.5" fill="#f3f7fb" font-size="28" text-anchor="middle" font-family="JetBrains Mono, monospace" style="font-variant-ligatures: none">scrypt</text>
+<text x="620" y="507.5" fill="#a9bacd" font-size="24" text-anchor="middle" font-family="JetBrains Mono, monospace" style="font-variant-ligatures: none">node:crypto</text>
+<text x="850" y="470" fill="#f3f7fb" font-size="26">The old hashes</text>
+<text x="850" y="506" fill="#f3f7fb" font-size="26">cannot be converted</text>
+<path d="M 825 420 L 825 535" stroke="#ffb077" stroke-width="5"/>
+<text x="60" y="600" fill="#a9bacd" font-size="25">No binary to download or to compile</text>
+<text x="1140" y="600" fill="#f3f7fb" font-size="26" text-anchor="end" font-weight="700">devpro.fr</text>
+</svg>

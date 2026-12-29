@@ -1,6 +1,8 @@
 ---
 title: "Remove two native addons from a Node.js application"
 tags: [nodejs, database, security]
+image: ../images/nodejs-sqlite-scrypt-native-addons.png
+imageAlt: node:sqlite replaces better-sqlite3, and scrypt from node:crypto replaces bcrypt, with one trap for each.
 ---
 Node.js 24 includes SQLite and a strong password hash, so an application can remove `better-sqlite3` and `bcrypt`, if it avoids some traps.
 

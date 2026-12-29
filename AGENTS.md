@@ -25,6 +25,7 @@ Linux or WSL2, Docker and `bash`.
   A commit goes on the current branch, and a feature branch is created only when a commit is asked for and the checkout is on `main`.
   A commit never names the agent (Claude, for example), so it has no `Co-Authored-By` line for it.
   Its first line is short and sums up the change, then an empty line, then the details.
+- A new post has a picture, made as the "Post pictures" section of `CONTRIBUTING.md` says.
 - Shell scripts are `snake_case` and committed with the executable bit (`git update-index --chmod=+x`).
 - Headers stay: short documentation still has sections.
 - Documentation is as short as possible.

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="Montserrat, sans-serif">
+<defs>
+<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ff8a9a"/></marker>
+</defs>
+<rect width="1200" height="630" fill="#0a1524"/>
+<text x="60" y="88" fill="#f3f7fb" font-size="50" font-weight="750" letter-spacing="-0.8">The Docker socket gives</text>
+<text x="60" y="148" fill="#f3f7fb" font-size="50" font-weight="750" letter-spacing="-0.8">a CI job root on the host</text>
+<rect x="60" y="195" width="1080" height="275" rx="12" fill="#101f33" stroke="#3a506c" stroke-width="3"/>
+<text x="90" y="238" fill="#a9bacd" font-size="26">CI machine</text>
+<rect x="90" y="265" width="230" height="110" rx="12" fill="#162a44" stroke="#6cb6ff" stroke-width="3"/>
+<text x="205" y="314" fill="#f3f7fb" font-size="28" text-anchor="middle" font-weight="700">CI job</text>
+<text x="205" y="350" fill="#a9bacd" font-size="24" text-anchor="middle">container</text>
+<path d="M 324 320 L 484 320" fill="none" stroke="#ff8a9a" stroke-width="4" marker-end="url(#red)"/>
+<text x="403" y="300" fill="#f3f7fb" font-size="22" text-anchor="middle" font-family="JetBrains Mono, monospace" style="font-variant-ligatures: none">docker.sock</text>
+<rect x="490" y="265" width="270" height="110" rx="12" fill="#162a44" stroke="#ffb077" stroke-width="3"/>
+<text x="625" y="314" fill="#f3f7fb" font-size="28" text-anchor="middle" font-weight="700">Docker daemon</text>
+<text x="625" y="350" fill="#a9bacd" font-size="24" text-anchor="middle">runs as root</text>
+<path d="M 764 320 L 874 320" fill="none" stroke="#ff8a9a" stroke-width="4" marker-end="url(#red)"/>
+<text x="817" y="300" fill="#f3f7fb" font-size="24" text-anchor="middle">mounts</text>
+<rect x="880" y="265" width="230" height="110" rx="12" fill="#162a44" stroke="#ff8a9a" stroke-width="3"/>
+<text x="995" y="314" fill="#f3f7fb" font-size="28" text-anchor="middle" font-weight="700">Host disk</text>
+<text x="995" y="350" fill="#a9bacd" font-size="24" text-anchor="middle">full access</text>
+<text x="600" y="435" fill="#f3f7fb" font-size="26" text-anchor="middle" font-family="JetBrains Mono, monospace" style="font-variant-ligatures: none">docker run --privileged -v /:/host alpine ls /host</text>
+<circle cx="78" cy="520" r="18" fill="#8fd6a4"/>
+<path d="M 70 520 l 6 7 l 11 -13" fill="none" stroke="#0a1524" stroke-width="4"/>
+<text x="112" y="529" fill="#f3f7fb" font-size="26">A rootless daemon for each job protects the host disk</text>
+<text x="1140" y="600" fill="#f3f7fb" font-size="26" text-anchor="end" font-weight="700">devpro.fr</text>
+</svg>

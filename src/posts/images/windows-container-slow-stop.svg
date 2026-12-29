@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="Montserrat, sans-serif">
+<rect width="1200" height="630" fill="#0a1524"/>
+<text x="60" y="88" fill="#f3f7fb" font-size="50" font-weight="750" letter-spacing="-0.8">A detached process makes the</text>
+<text x="60" y="148" fill="#f3f7fb" font-size="50" font-weight="750" letter-spacing="-0.8">container take 2 minutes to stop</text>
+<text x="60" y="244" fill="#f3f7fb" font-size="26">Nothing started</text>
+<path d="M 420 215 h 1 q 4 0 4 4 v 32 q 0 4 -4 4 h -1 z" fill="#6cb6ff"/>
+<text x="441" y="245" fill="#f3f7fb" font-size="28" font-weight="700">0.6 s</text>
+<text x="60" y="330" fill="#f3f7fb" font-size="26">Server still running</text>
+<path d="M 420 301 h 1 q 4 0 4 4 v 32 q 0 4 -4 4 h -1 z" fill="#6cb6ff"/>
+<text x="441" y="331" fill="#f3f7fb" font-size="28" font-weight="700">0.8 s</text>
+<text x="60" y="416" fill="#f3f7fb" font-size="26">Attached, then stopped</text>
+<path d="M 420 387 h 1 q 4 0 4 4 v 32 q 0 4 -4 4 h -1 z" fill="#6cb6ff"/>
+<text x="441" y="417" fill="#f3f7fb" font-size="28" font-weight="700">1.0 s</text>
+<text x="60" y="502" fill="#f3f7fb" font-size="26">Detached, then stopped</text>
+<path d="M 420 473 h 586 q 4 0 4 4 v 32 q 0 4 -4 4 h -586 z" fill="#ff8a9a"/>
+<text x="1026" y="503" fill="#f3f7fb" font-size="28" font-weight="700">121 s</text>
+<path d="M 420 200 L 420 529" stroke="#3a506c" stroke-width="2"/>
+<text x="60" y="600" fill="#a9bacd" font-size="25">Time of docker rm -f in a Windows container</text>
+<text x="1140" y="600" fill="#f3f7fb" font-size="26" text-anchor="end" font-weight="700">devpro.fr</text>
+</svg>

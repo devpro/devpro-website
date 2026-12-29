@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="Montserrat, sans-serif">
+<defs>
+<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ff8a9a"/></marker>
+</defs>
+<rect width="1200" height="630" fill="#0a1524"/>
+<text x="60" y="88" fill="#f3f7fb" font-size="50" font-weight="750" letter-spacing="-0.8">Function not implemented:</text>
+<text x="60" y="148" fill="#f3f7fb" font-size="50" font-weight="750" letter-spacing="-0.8">the old QEMU behind a tar error</text>
+<rect x="60" y="195" width="540" height="90" rx="12" fill="#162a44" stroke="#3a506c" stroke-width="3"/>
+<text x="330" y="234" fill="#f3f7fb" font-size="28" text-anchor="middle" font-weight="700">tar 1.35</text>
+<text x="330" y="270" fill="#a9bacd" font-size="24" text-anchor="middle">arm64 program</text>
+<path d="M 330 289 L 330 326" fill="none" stroke="#ff8a9a" stroke-width="4" marker-end="url(#red)"/>
+<text x="355" y="317" fill="#f3f7fb" font-size="24" font-family="JetBrains Mono, monospace" style="font-variant-ligatures: none">openat2</text>
+<rect x="60" y="332" width="540" height="90" rx="12" fill="#162a44" stroke="#ff8a9a" stroke-width="3"/>
+<text x="330" y="371" fill="#f3f7fb" font-size="28" text-anchor="middle" font-weight="700">QEMU 8.2</text>
+<text x="330" y="407" fill="#a9bacd" font-size="24" text-anchor="middle">does not know this system call</text>
+<path d="M 330 424 L 330 458" stroke="#a9bacd" stroke-width="4" stroke-dasharray="10 8"/>
+<rect x="60" y="462" width="540" height="90" rx="12" fill="#162a44" stroke="#3a506c" stroke-width="3"/>
+<text x="330" y="501" fill="#f3f7fb" font-size="28" text-anchor="middle" font-weight="700">Linux kernel</text>
+<text x="330" y="537" fill="#a9bacd" font-size="24" text-anchor="middle">amd64, has the system call</text>
+<text x="700" y="222" fill="#f3f7fb" font-size="26">QEMU version on the host</text>
+<path d="M 700 250 L 1140 250" stroke="#3a506c" stroke-width="2"/>
+<text x="700" y="304" fill="#f3f7fb" font-size="28" font-weight="700" font-family="JetBrains Mono, monospace" style="font-variant-ligatures: none">8.2.2</text>
+<text x="825" y="304" fill="#a9bacd" font-size="24">Ubuntu 24.04</text>
+<circle cx="1115" cy="295" r="18" fill="#ff8a9a"/>
+<path d="M 1108 288 l 14 14 M 1122 288 l -14 14" fill="none" stroke="#0a1524" stroke-width="4"/>
+<path d="M 700 340 L 1140 340" stroke="#3a506c" stroke-width="2"/>
+<text x="700" y="394" fill="#f3f7fb" font-size="28" font-weight="700" font-family="JetBrains Mono, monospace" style="font-variant-ligatures: none">9.0.2</text>
+<text x="825" y="394" fill="#a9bacd" font-size="24">Server Backports</text>
+<circle cx="1115" cy="385" r="18" fill="#ff8a9a"/>
+<path d="M 1108 378 l 14 14 M 1122 378 l -14 14" fill="none" stroke="#0a1524" stroke-width="4"/>
+<path d="M 700 430 L 1140 430" stroke="#3a506c" stroke-width="2"/>
+<text x="700" y="484" fill="#f3f7fb" font-size="28" font-weight="700" font-family="JetBrains Mono, monospace" style="font-variant-ligatures: none">10.2.1</text>
+<text x="825" y="484" fill="#a9bacd" font-size="24">Ubuntu 26.04</text>
+<circle cx="1115" cy="475" r="18" fill="#8fd6a4"/>
+<path d="M 1107 475 l 6 7 l 11 -13" fill="none" stroke="#0a1524" stroke-width="4"/>
+<text x="60" y="600" fill="#a9bacd" font-size="25">arm64 container on an amd64 machine</text>
+<text x="1140" y="600" fill="#f3f7fb" font-size="26" text-anchor="end" font-weight="700">devpro.fr</text>
+</svg>

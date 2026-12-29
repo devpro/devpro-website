@@ -1,6 +1,8 @@
 ---
 title: "The tests pass locally and fail on GitHub Actions"
 tags: [automation, testing, container, troubleshooting]
+image: ../images/passes-locally-fails-github-actions.png
+imageAlt: A workstation and a GitHub runner differ in processors, Docker cache and files, and one local command reproduces each difference.
 ---
 A container with the same image as the CI is a good start, but it is not the same machine.
 These differences explain many failures, and most of them can be reproduced locally.

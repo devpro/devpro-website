@@ -1,6 +1,8 @@
 ---
 title: "The Docker socket in a CI job is root access to the host"
 tags: [container, security, automation]
+image: ../images/docker-socket-ci.png
+imageAlt: A CI job sends a command to the Docker daemon through docker.sock, and the daemon, which runs as root, mounts the disk of the host.
 ---
 Many CI jobs receive the Docker socket of the host to build images.
 With it, any step of the job can take control of the machine.

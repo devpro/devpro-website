@@ -15,6 +15,10 @@ layout: base
   </p>
 </div>
 
+{%- if imageAlt %}
+<img class="post-image" src="{{ image }}" alt="{{ imageAlt }}" loading="eager">
+{%- endif %}
+
 {%- set pathSteps = collections.paths | pathSteps(page.url) %}
 {{ content | safe }}
 

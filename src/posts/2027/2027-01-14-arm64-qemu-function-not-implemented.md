@@ -1,6 +1,8 @@
 ---
 title: "Function not implemented: when tar fails in an arm64 container"
 tags: [container, linux, troubleshooting]
+image: ../images/arm64-qemu-function-not-implemented.png
+imageAlt: The arm64 tar calls openat2, which QEMU 8.2.2 and 9.0.2 do not know, and QEMU 10.2.1 does.
 ---
 An arm64 image builds well on an arm64 machine, but `tar` fails when the same image runs with emulation on an amd64 machine.
 The cause is not in the image: it is an old version of QEMU.

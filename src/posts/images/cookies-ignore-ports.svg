@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="Montserrat, sans-serif">
+<defs>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6cb6ff"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ff8a9a"/></marker>
+</defs>
+<rect width="1200" height="630" fill="#0a1524"/>
+<text x="60" y="88" fill="#f3f7fb" font-size="50" font-weight="750" letter-spacing="-0.8">Cookies ignore ports: app-b</text>
+<text x="60" y="148" fill="#f3f7fb" font-size="50" font-weight="750" letter-spacing="-0.8">gets the session of app-a</text>
+<rect x="60" y="200" width="290" height="235" rx="12" fill="#162a44" stroke="#3a506c" stroke-width="3"/>
+<text x="205" y="311.5" fill="#f3f7fb" font-size="28" text-anchor="middle" font-weight="700">Browser</text>
+<text x="205" y="347.5" fill="#a9bacd" font-size="24" text-anchor="middle">one host, one jar</text>
+<rect x="820" y="200" width="320" height="100" rx="12" fill="#162a44" stroke="#6cb6ff" stroke-width="3"/>
+<text x="980" y="244" fill="#f3f7fb" font-size="28" text-anchor="middle" font-weight="700">app-a</text>
+<text x="980" y="280" fill="#a9bacd" font-size="24" text-anchor="middle" font-family="JetBrains Mono, monospace" style="font-variant-ligatures: none">localhost:3001</text>
+<rect x="820" y="335" width="320" height="100" rx="12" fill="#162a44" stroke="#ff8a9a" stroke-width="3"/>
+<text x="980" y="379" fill="#f3f7fb" font-size="28" text-anchor="middle" font-weight="700">app-b</text>
+<text x="980" y="415" fill="#a9bacd" font-size="24" text-anchor="middle" font-family="JetBrains Mono, monospace" style="font-variant-ligatures: none">localhost:3002</text>
+<path d="M 816 250 L 356 250" fill="none" stroke="#6cb6ff" stroke-width="4" marker-end="url(#blue)"/>
+<text x="586" y="234" fill="#f3f7fb" font-size="25" text-anchor="middle">sets its session cookie</text>
+<path d="M 354 385 L 814 385" fill="none" stroke="#ff8a9a" stroke-width="4" marker-end="url(#red)"/>
+<text x="584" y="369" fill="#f3f7fb" font-size="25" text-anchor="middle">sends the cookie of app-a</text>
+<rect x="60" y="470" width="525" height="80" rx="12" fill="#162a44" stroke="#3a506c" stroke-width="3"/>
+<text x="85" y="519" fill="#f3f7fb" font-size="26" font-weight="700">Origin</text>
+<text x="205" y="519" fill="#f3f7fb" font-size="26">scheme + host + port</text>
+<rect x="615" y="470" width="525" height="80" rx="12" fill="#162a44" stroke="#ffb077" stroke-width="3"/>
+<text x="640" y="519" fill="#f3f7fb" font-size="26" font-weight="700">Cookie</text>
+<text x="765" y="519" fill="#f3f7fb" font-size="26">host + path, no port</text>
+<text x="1140" y="600" fill="#f3f7fb" font-size="26" text-anchor="end" font-weight="700">devpro.fr</text>
+</svg>

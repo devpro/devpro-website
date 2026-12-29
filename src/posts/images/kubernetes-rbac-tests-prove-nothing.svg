@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="Montserrat, sans-serif">
+<rect width="1200" height="630" fill="#0a1524"/>
+<text x="60" y="88" fill="#f3f7fb" font-size="50" font-weight="750" letter-spacing="-0.8">A permission test that cannot</text>
+<text x="60" y="148" fill="#f3f7fb" font-size="50" font-weight="750" letter-spacing="-0.8">fail proves nothing</text>
+<text x="780" y="222" fill="#f3f7fb" font-size="26" text-anchor="middle" font-weight="700">AlwaysAllow</text>
+<text x="780" y="254" fill="#a9bacd" font-size="24" text-anchor="middle">MicroK8s default</text>
+<text x="1030" y="222" fill="#f3f7fb" font-size="26" text-anchor="middle" font-weight="700">RBAC</text>
+<text x="1030" y="254" fill="#a9bacd" font-size="24" text-anchor="middle">enabled</text>
+<path d="M 60 280 L 1140 280" stroke="#3a506c" stroke-width="2"/>
+<text x="60" y="334" fill="#f3f7fb" font-size="28">Can my-app list pods?</text>
+<circle cx="742" cy="325" r="18" fill="#8fd6a4"/>
+<path d="M 734 325 l 6 7 l 11 -13" fill="none" stroke="#0a1524" stroke-width="4"/>
+<text x="772" y="334" fill="#f3f7fb" font-size="26" font-weight="700">yes</text>
+<circle cx="992" cy="325" r="18" fill="#8fd6a4"/>
+<path d="M 984 325 l 6 7 l 11 -13" fill="none" stroke="#0a1524" stroke-width="4"/>
+<text x="1022" y="334" fill="#f3f7fb" font-size="26" font-weight="700">yes</text>
+<path d="M 60 370 L 1140 370" stroke="#3a506c" stroke-width="2"/>
+<text x="60" y="424" fill="#f3f7fb" font-size="28">Can my-app delete nodes?</text>
+<circle cx="742" cy="415" r="18" fill="#ff8a9a"/>
+<path d="M 735 408 l 14 14 M 749 408 l -14 14" fill="none" stroke="#0a1524" stroke-width="4"/>
+<text x="772" y="424" fill="#f3f7fb" font-size="26" font-weight="700">yes</text>
+<circle cx="992" cy="415" r="18" fill="#8fd6a4"/>
+<path d="M 984 415 l 6 7 l 11 -13" fill="none" stroke="#0a1524" stroke-width="4"/>
+<text x="1022" y="424" fill="#f3f7fb" font-size="26" font-weight="700">no</text>
+<rect x="40" y="462" width="1120" height="84" rx="12" fill="#162a44" stroke="#ffb077" stroke-width="3"/>
+<text x="60" y="513" fill="#f3f7fb" font-size="28">Can an unknown account get pods?</text>
+<circle cx="742" cy="504" r="18" fill="#ff8a9a"/>
+<path d="M 735 497 l 14 14 M 749 497 l -14 14" fill="none" stroke="#0a1524" stroke-width="4"/>
+<text x="772" y="513" fill="#f3f7fb" font-size="26" font-weight="700">yes</text>
+<circle cx="992" cy="504" r="18" fill="#8fd6a4"/>
+<path d="M 984 504 l 6 7 l 11 -13" fill="none" stroke="#0a1524" stroke-width="4"/>
+<text x="1022" y="513" fill="#f3f7fb" font-size="26" font-weight="700">no</text>
+<text x="60" y="600" fill="#a9bacd" font-size="25">Start with a question that must get a no</text>
+<text x="1140" y="600" fill="#f3f7fb" font-size="26" text-anchor="end" font-weight="700">devpro.fr</text>
+</svg>

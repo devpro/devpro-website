@@ -1,6 +1,8 @@
 ---
 title: "ERR_NETWORK_CHANGED: browser tests that fail because of another container"
 tags: [testing, container, network, troubleshooting]
+image: ../images/flaky-browser-tests-docker-network.png
+imageAlt: A container starts and creates a network interface. At the same moment, a page load in Chromium fails with ERR_NETWORK_CHANGED.
 ---
 Browser tests fail at random with a network error, even on `localhost`.
 The application is correct, and so are the tests: the cause is a container that starts or stops on the same machine.

@@ -1,6 +1,8 @@
 ---
 title: "Cookies ignore ports: two applications on one host share their sessions"
 tags: [security, web, kubernetes]
+image: ../images/cookies-ignore-ports.png
+imageAlt: The browser receives a cookie from app-a on port 3001, and sends it to app-b on port 3002 of the same host.
 ---
 A browser separates two applications on different ports for almost everything, but not for cookies.
 

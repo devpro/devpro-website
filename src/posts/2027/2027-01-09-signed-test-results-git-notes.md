@@ -1,6 +1,8 @@
 ---
 title: "Attach signed test results to a commit with Git notes"
 tags: [git, security, how-to]
+image: ../images/signed-test-results-git-notes.png
+imageAlt: A Git note with a test result and its SSH signature points to a commit, and the SHA of this commit does not change.
 ---
 Git can attach information to a commit without a change to its SHA.
 With an SSH key, this information can also be signed, and no extra tool is necessary.

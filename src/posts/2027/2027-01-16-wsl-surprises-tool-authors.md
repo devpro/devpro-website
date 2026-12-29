@@ -1,6 +1,8 @@
 ---
 title: "Three WSL surprises for people who write developer tools"
 tags: [windows, linux, automation, troubleshooting]
+image: ../images/wsl-surprises-tool-authors.png
+imageAlt: On WSL, a Windows drive sends no file events, a full scan of it takes 3 min 40 s, and the clock went back 26 times in three days.
 ---
 WSL is a real Linux, so most tools work without a change.
 Three behaviors are different, and each one can create a defect that is difficult to understand.

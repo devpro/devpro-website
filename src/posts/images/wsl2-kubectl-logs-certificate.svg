@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="Montserrat, sans-serif">
+<defs>
+<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8fd6a4"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ff8a9a"/></marker>
+</defs>
+<rect width="1200" height="630" fill="#0a1524"/>
+<text x="60" y="88" fill="#f3f7fb" font-size="50" font-weight="750" letter-spacing="-0.8">kubectl get works, but</text>
+<text x="60" y="148" fill="#f3f7fb" font-size="50" font-weight="750" letter-spacing="-0.8">kubectl logs fails</text>
+<rect x="60" y="200" width="270" height="95" rx="12" fill="#162a44" stroke="#8fd6a4" stroke-width="3"/>
+<text x="195" y="256.5" fill="#f3f7fb" font-size="28" text-anchor="middle" font-family="JetBrains Mono, monospace" style="font-variant-ligatures: none">kubectl get</text>
+<rect x="60" y="335" width="270" height="95" rx="12" fill="#162a44" stroke="#ff8a9a" stroke-width="3"/>
+<text x="195" y="391.5" fill="#f3f7fb" font-size="28" text-anchor="middle" font-family="JetBrains Mono, monospace" style="font-variant-ligatures: none">kubectl logs</text>
+<path d="M 334 247 L 454 247" fill="none" stroke="#8fd6a4" stroke-width="4" marker-end="url(#green)"/>
+<path d="M 334 382 L 454 382" fill="none" stroke="#ff8a9a" stroke-width="4" marker-end="url(#red)"/>
+<rect x="460" y="200" width="260" height="230" rx="12" fill="#162a44" stroke="#3a506c" stroke-width="3"/>
+<text x="590" y="324" fill="#f3f7fb" font-size="28" text-anchor="middle" font-weight="700">API server</text>
+<circle cx="690" cy="232" r="18" fill="#8fd6a4"/>
+<path d="M 682 232 l 6 7 l 11 -13" fill="none" stroke="#0a1524" stroke-width="4"/>
+<path d="M 724 382 L 874 382" fill="none" stroke="#ff8a9a" stroke-width="4" marker-end="url(#red)"/>
+<circle cx="794" cy="382" r="18" fill="#ff8a9a"/>
+<path d="M 787 375 l 14 14 M 801 375 l -14 14" fill="none" stroke="#0a1524" stroke-width="4"/>
+<rect x="880" y="335" width="260" height="95" rx="12" fill="#162a44" stroke="#3a506c" stroke-width="3"/>
+<text x="1010" y="376.5" fill="#f3f7fb" font-size="28" text-anchor="middle" font-weight="700">kubelet</text>
+<text x="1010" y="412.5" fill="#a9bacd" font-size="24" text-anchor="middle">port 10250</text>
+<text x="800" y="308" fill="#f3f7fb" font-size="24" text-anchor="start">certificate refused</text>
+<rect x="60" y="465" width="1080" height="85" rx="12" fill="#162a44" stroke="#ffb077" stroke-width="3"/>
+<text x="90" y="517" fill="#f3f7fb" font-size="26">The node has a new address, and the certificate has the old one</text>
+<text x="1140" y="600" fill="#f3f7fb" font-size="26" text-anchor="end" font-weight="700">devpro.fr</text>
+</svg>

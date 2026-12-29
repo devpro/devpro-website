@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="Montserrat, sans-serif">
+<defs>
+<marker id="mute" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a9bacd"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ff8a9a"/></marker>
+</defs>
+<rect width="1200" height="630" fill="#0a1524"/>
+<text x="60" y="88" fill="#f3f7fb" font-size="50" font-weight="750" letter-spacing="-0.8">A new Docker network can</text>
+<text x="60" y="148" fill="#f3f7fb" font-size="50" font-weight="750" letter-spacing="-0.8">restart every MicroK8s pod</text>
+<rect x="60" y="200" width="350" height="110" rx="12" fill="#162a44" stroke="#6cb6ff" stroke-width="3"/>
+<text x="235" y="264" fill="#f3f7fb" font-size="25" text-anchor="middle" font-family="JetBrains Mono, monospace" style="font-variant-ligatures: none">docker network create</text>
+<path d="M 414 255 L 464 255" fill="none" stroke="#a9bacd" stroke-width="4" marker-end="url(#mute)"/>
+<rect x="470" y="200" width="290" height="110" rx="12" fill="#162a44" stroke="#ffb077" stroke-width="3"/>
+<text x="615" y="249" fill="#f3f7fb" font-size="28" text-anchor="middle" font-weight="700">New address</text>
+<text x="615" y="285" fill="#a9bacd" font-size="24" text-anchor="middle">on the machine</text>
+<path d="M 764 255 L 814 255" fill="none" stroke="#a9bacd" stroke-width="4" marker-end="url(#mute)"/>
+<rect x="820" y="200" width="320" height="110" rx="12" fill="#162a44" stroke="#ffb077" stroke-width="3"/>
+<text x="980" y="249" fill="#f3f7fb" font-size="28" text-anchor="middle" font-weight="700">New certificate</text>
+<text x="980" y="285" fill="#a9bacd" font-size="24" text-anchor="middle">for the API server</text>
+<path d="M 980 314 L 980 368" fill="none" stroke="#ff8a9a" stroke-width="4" marker-end="url(#red)"/>
+<rect x="60" y="375" width="1080" height="175" rx="12" fill="#101f33" stroke="#3a506c" stroke-width="3"/>
+<text x="90" y="417" fill="#f3f7fb" font-size="26">All the pods restart at the same time</text>
+<rect x="90" y="445" width="84" height="84" rx="12" fill="#162a44" stroke="#ff8a9a" stroke-width="3"/>
+<path d="M 148 475 A 21 21 0 1 0 153 490" fill="none" stroke="#ff8a9a" stroke-width="5"/>
+<path d="M 138 478 L 155 481 L 154 463 z" fill="#ff8a9a"/>
+<rect x="194" y="445" width="84" height="84" rx="12" fill="#162a44" stroke="#ff8a9a" stroke-width="3"/>
+<path d="M 252 475 A 21 21 0 1 0 257 490" fill="none" stroke="#ff8a9a" stroke-width="5"/>
+<path d="M 242 478 L 259 481 L 258 463 z" fill="#ff8a9a"/>
+<rect x="298" y="445" width="84" height="84" rx="12" fill="#162a44" stroke="#ff8a9a" stroke-width="3"/>
+<path d="M 356 475 A 21 21 0 1 0 361 490" fill="none" stroke="#ff8a9a" stroke-width="5"/>
+<path d="M 346 478 L 363 481 L 362 463 z" fill="#ff8a9a"/>
+<rect x="402" y="445" width="84" height="84" rx="12" fill="#162a44" stroke="#ff8a9a" stroke-width="3"/>
+<path d="M 460 475 A 21 21 0 1 0 465 490" fill="none" stroke="#ff8a9a" stroke-width="5"/>
+<path d="M 450 478 L 467 481 L 466 463 z" fill="#ff8a9a"/>
+<rect x="506" y="445" width="84" height="84" rx="12" fill="#162a44" stroke="#ff8a9a" stroke-width="3"/>
+<path d="M 564 475 A 21 21 0 1 0 569 490" fill="none" stroke="#ff8a9a" stroke-width="5"/>
+<path d="M 554 478 L 571 481 L 570 463 z" fill="#ff8a9a"/>
+<rect x="610" y="445" width="84" height="84" rx="12" fill="#162a44" stroke="#ff8a9a" stroke-width="3"/>
+<path d="M 668 475 A 21 21 0 1 0 673 490" fill="none" stroke="#ff8a9a" stroke-width="5"/>
+<path d="M 658 478 L 675 481 L 674 463 z" fill="#ff8a9a"/>
+<rect x="714" y="445" width="84" height="84" rx="12" fill="#162a44" stroke="#ff8a9a" stroke-width="3"/>
+<path d="M 772 475 A 21 21 0 1 0 777 490" fill="none" stroke="#ff8a9a" stroke-width="5"/>
+<path d="M 762 478 L 779 481 L 778 463 z" fill="#ff8a9a"/>
+<rect x="818" y="445" width="84" height="84" rx="12" fill="#162a44" stroke="#ff8a9a" stroke-width="3"/>
+<path d="M 876 475 A 21 21 0 1 0 881 490" fill="none" stroke="#ff8a9a" stroke-width="5"/>
+<path d="M 866 478 L 883 481 L 882 463 z" fill="#ff8a9a"/>
+<rect x="922" y="445" width="84" height="84" rx="12" fill="#162a44" stroke="#ff8a9a" stroke-width="3"/>
+<path d="M 980 475 A 21 21 0 1 0 985 490" fill="none" stroke="#ff8a9a" stroke-width="5"/>
+<path d="M 970 478 L 987 481 L 986 463 z" fill="#ff8a9a"/>
+<rect x="1026" y="445" width="84" height="84" rx="12" fill="#162a44" stroke="#ff8a9a" stroke-width="3"/>
+<path d="M 1084 475 A 21 21 0 1 0 1089 490" fill="none" stroke="#ff8a9a" stroke-width="5"/>
+<path d="M 1074 478 L 1091 481 L 1090 463 z" fill="#ff8a9a"/>
+<text x="60" y="600" fill="#a9bacd" font-size="25">The fix: the no-cert-reissue lock file</text>
+<text x="1140" y="600" fill="#f3f7fb" font-size="26" text-anchor="end" font-weight="700">devpro.fr</text>
+</svg>

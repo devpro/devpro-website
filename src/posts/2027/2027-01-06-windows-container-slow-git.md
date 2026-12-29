@@ -1,6 +1,8 @@
 ---
 title: "Git takes 600 ms to start in a Windows container"
 tags: [windows, container, git, troubleshooting]
+image: ../images/windows-container-slow-git.png
+imageAlt: 'Time to start git in a Windows container: 654 ms with no variable, 615 ms with LANG, 145 ms with LC_ALL=C.UTF-8 and 43 ms with LC_ALL=C.'
 ---
 After a Windows update, a test suite in a Windows container became almost three times slower.
 One environment variable, `LC_ALL=C`, solved it.
